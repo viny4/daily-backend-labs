@@ -43,7 +43,7 @@ ${scripts.map((name) => `<script type="module" src="${root}${name}"></script>`).
 <main id="main">
 ${body}
 </main>
-<footer class="foot"><div class="wrap"><p>The problems and answers are written by an AI model and can be wrong. If you find a mistake, <a href="${REPO}/issues">report it on GitHub</a>.</p></div></footer>
+<footer class="foot"><div class="wrap"><p>If you find a mistake, <a href="${REPO}/issues">report it on GitHub</a>.</p></div></footer>
 </body>
 </html>
 `;
