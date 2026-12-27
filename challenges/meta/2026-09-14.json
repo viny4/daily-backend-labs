@@ -1,0 +1,31 @@
+{
+  "title": "The trending query breaks its 500 ms budget",
+  "summary": "Scores are summed from hundreds of millions of interactions while thousands more arrive every second.",
+  "difficulty": "moderate",
+  "tags": [
+    "pre-aggregation",
+    "indexing",
+    "ranking"
+  ],
+  "figures": [
+    {
+      "value": "50M+",
+      "label": "posts"
+    },
+    {
+      "value": "3–5 s",
+      "label": "today"
+    },
+    {
+      "value": "500 ms",
+      "label": "budget"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "precompute",
+    "table": "post_interactions",
+    "summary": "Materialized view",
+    "rows": 500000000
+  }
+}

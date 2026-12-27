@@ -1,0 +1,26 @@
+{
+  "title": "Group thousands of alerts into one incident",
+  "summary": "Every replica must agree which incident an alert belongs to, within 200 ms.",
+  "difficulty": "hard",
+  "tags": [
+    "sliding-window",
+    "idempotency",
+    "concurrency",
+    "streaming"
+  ],
+  "figures": [
+    {
+      "value": "10,000+/s",
+      "label": "events"
+    },
+    {
+      "value": "60 s",
+      "label": "grouping window"
+    },
+    {
+      "value": "200 ms",
+      "label": "budget"
+    }
+  ],
+  "model": null
+}

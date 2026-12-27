@@ -1,0 +1,29 @@
+{
+  "title": "Class rosters take 10 seconds at the start of term",
+  "summary": "A roster joins two very large tables for up to 10,000 students. It may be five minutes old, but no older.",
+  "difficulty": "straightforward",
+  "tags": [
+    "caching",
+    "stampede"
+  ],
+  "figures": [
+    {
+      "value": "10,000",
+      "label": "students in a course"
+    },
+    {
+      "value": "5–10 s",
+      "label": "today"
+    },
+    {
+      "value": "5 min",
+      "label": "staleness limit"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Instructors",
+    "service": "Roster API"
+  }
+}

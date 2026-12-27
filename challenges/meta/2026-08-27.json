@@ -1,0 +1,34 @@
+{
+  "title": "A contract report needs 20 seconds and sometimes times out",
+  "summary": "It joins 150 million agreements with customer profiles each time someone opens it.",
+  "difficulty": "moderate",
+  "tags": [
+    "pre-aggregation",
+    "indexing"
+  ],
+  "figures": [
+    {
+      "value": "150M",
+      "label": "agreements"
+    },
+    {
+      "value": "20 s+",
+      "label": "today"
+    },
+    {
+      "value": "2–3 s",
+      "label": "target"
+    },
+    {
+      "value": "5 min",
+      "label": "staleness allowed"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "precompute",
+    "table": "agreements",
+    "summary": "Summary table",
+    "rows": 150000000
+  }
+}

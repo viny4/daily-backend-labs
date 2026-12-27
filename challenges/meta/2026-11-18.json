@@ -1,0 +1,30 @@
+{
+  "title": "A shop floor dashboard may be at most 30 seconds old",
+  "summary": "Thousands of views a minute add up hundreds of millions of operations from scratch.",
+  "difficulty": "moderate",
+  "tags": [
+    "caching",
+    "stampede",
+    "real-time"
+  ],
+  "figures": [
+    {
+      "value": "1,000+/min",
+      "label": "views"
+    },
+    {
+      "value": "30 s",
+      "label": "maximum age"
+    },
+    {
+      "value": "500 ms",
+      "label": "target"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Users",
+    "service": "Dashboard API"
+  }
+}

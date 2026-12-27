@@ -1,0 +1,26 @@
+{
+  "title": "Large tenants wait 15 seconds for their audit log",
+  "summary": "One shared table takes 100 million new rows a month, and a few tenants create most of them.",
+  "difficulty": "hard",
+  "tags": [
+    "partitioning",
+    "multi-tenancy",
+    "compliance",
+    "search"
+  ],
+  "figures": [
+    {
+      "value": "500M+",
+      "label": "audit events"
+    },
+    {
+      "value": "100M",
+      "label": "new rows a month"
+    },
+    {
+      "value": "<1 s",
+      "label": "target"
+    }
+  ],
+  "model": null
+}

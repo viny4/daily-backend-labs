@@ -1,0 +1,29 @@
+{
+  "title": "Flight search slows down for dates months away",
+  "summary": "Searches for one route on one day take up to 3 seconds, while prices change several times an hour.",
+  "difficulty": "moderate",
+  "tags": [
+    "indexing",
+    "query-planning"
+  ],
+  "figures": [
+    {
+      "value": "10M+",
+      "label": "flights"
+    },
+    {
+      "value": "2–3 s",
+      "label": "today"
+    },
+    {
+      "value": "100 ms",
+      "label": "target"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "filter",
+    "table": "flights",
+    "rows": 10000000
+  }
+}

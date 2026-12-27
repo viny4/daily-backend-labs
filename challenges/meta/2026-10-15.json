@@ -1,0 +1,25 @@
+{
+  "title": "Loading a 1,000-step workflow takes 10 seconds",
+  "summary": "Every step becomes its own object with extra joins, so the largest customers wait the longest.",
+  "difficulty": "moderate",
+  "tags": [
+    "pre-aggregation",
+    "n-plus-one",
+    "consistency"
+  ],
+  "figures": [
+    {
+      "value": "1,000",
+      "label": "steps per workflow"
+    },
+    {
+      "value": "5–10 s",
+      "label": "today"
+    },
+    {
+      "value": "500 ms",
+      "label": "p99 target"
+    }
+  ],
+  "model": null
+}

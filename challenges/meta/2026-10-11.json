@@ -1,0 +1,21 @@
+{
+  "title": "Comments take seconds to load as the table nears billions",
+  "summary": "Authors must see their own comment at once, while other readers can wait a few seconds.",
+  "difficulty": "hard",
+  "tags": [
+    "sharding",
+    "consistency",
+    "replication"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "comments today"
+    },
+    {
+      "value": "<200 ms",
+      "label": "read target"
+    }
+  ],
+  "model": null
+}

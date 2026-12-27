@@ -1,0 +1,26 @@
+{
+  "title": "One expired key takes down the database",
+  "summary": "Hundreds of requests miss the cache at the same moment and all run the same heavy query.",
+  "difficulty": "moderate",
+  "tags": [
+    "stampede",
+    "caching",
+    "concurrency"
+  ],
+  "figures": [
+    {
+      "value": "100%",
+      "label": "database CPU"
+    },
+    {
+      "value": "100+",
+      "label": "identical queries"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "stampede",
+    "source": "Dashboards",
+    "service": "Budget API"
+  }
+}

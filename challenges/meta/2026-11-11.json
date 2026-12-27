@@ -1,0 +1,35 @@
+{
+  "title": "The first page of a transaction feed takes 10 seconds",
+  "summary": "Large clients page deep into hundreds of millions of rows, and many ask for the same range.",
+  "difficulty": "moderate",
+  "tags": [
+    "caching",
+    "stampede",
+    "pagination",
+    "multi-tenancy"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "transactions"
+    },
+    {
+      "value": "5–10 s",
+      "label": "first page"
+    },
+    {
+      "value": "<100 ms",
+      "label": "cached target"
+    },
+    {
+      "value": "5 min",
+      "label": "freshness"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Clients",
+    "service": "Transaction API"
+  }
+}

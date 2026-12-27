@@ -1,0 +1,31 @@
+{
+  "title": "A manager's approval list takes over 5 seconds",
+  "summary": "Pending reports are joined across four tables, then filtered and sorted.",
+  "difficulty": "moderate",
+  "tags": [
+    "indexing",
+    "pre-aggregation",
+    "data-structures"
+  ],
+  "figures": [
+    {
+      "value": "10M+",
+      "label": "expense reports"
+    },
+    {
+      "value": "5 s+",
+      "label": "today"
+    },
+    {
+      "value": "3",
+      "label": "approval steps"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "precompute",
+    "table": "approval_steps",
+    "summary": "Pending list per manager",
+    "rows": 10000000
+  }
+}

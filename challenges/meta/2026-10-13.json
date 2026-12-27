@@ -1,0 +1,13 @@
+{
+  "title": "Run customer scripts without eval()",
+  "summary": "Custom scripts can read secrets, block the event loop and crash the service for everyone.",
+  "difficulty": "hard",
+  "tags": [
+    "sandboxing",
+    "security",
+    "worker-threads",
+    "event-loop"
+  ],
+  "figures": [],
+  "model": null
+}

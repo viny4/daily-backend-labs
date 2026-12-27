@@ -1,0 +1,22 @@
+{
+  "title": "One slow partner delays every other partner's events",
+  "summary": "All webhooks share one queue, and failed events are retried at once, which adds to the jam.",
+  "difficulty": "hard",
+  "tags": [
+    "queues",
+    "multi-tenancy",
+    "retries",
+    "ordering"
+  ],
+  "figures": [
+    {
+      "value": "10M+",
+      "label": "events a day"
+    },
+    {
+      "value": "100+",
+      "label": "partners"
+    }
+  ],
+  "model": null
+}

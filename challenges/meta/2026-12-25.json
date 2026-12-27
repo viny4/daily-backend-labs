@@ -1,0 +1,29 @@
+{
+  "title": "Autoscaling workers exhaust Aurora's 300 connections",
+  "summary": "Each new container opens more connections, so scaling up makes the failures worse.",
+  "difficulty": "hard",
+  "tags": [
+    "connection-pool",
+    "autoscaling",
+    "queues",
+    "observability"
+  ],
+  "figures": [
+    {
+      "value": "300",
+      "label": "connections available"
+    },
+    {
+      "value": "5,000",
+      "label": "event streams at peak"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "connections",
+    "item": "job",
+    "source": "Event streams",
+    "service": "ECS tasks",
+    "target": "Aurora"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Approvers wait 10 seconds for their pending list",
+  "summary": "Thousands of managers load this page at once, from a table that will double to 100 million rows.",
+  "difficulty": "straightforward",
+  "tags": [
+    "indexing",
+    "query-planning"
+  ],
+  "figures": [
+    {
+      "value": "50M+",
+      "label": "expense reports"
+    },
+    {
+      "value": "5–10 s",
+      "label": "today"
+    },
+    {
+      "value": "<100 ms",
+      "label": "target"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "filter",
+    "table": "expense_reports",
+    "rows": 50000000,
+    "returns": 100
+  }
+}

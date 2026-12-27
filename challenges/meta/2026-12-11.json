@@ -1,0 +1,21 @@
+{
+  "title": "Keep EU data inside Frankfurt, and prove it",
+  "summary": "Containers call carrier APIs over the public internet, with no control over what leaves the network.",
+  "difficulty": "hard",
+  "tags": [
+    "networking",
+    "security",
+    "compliance"
+  ],
+  "figures": [
+    {
+      "value": "2 weeks",
+      "label": "until the deadline"
+    },
+    {
+      "value": "0",
+      "label": "direct internet routes allowed"
+    }
+  ],
+  "model": null
+}

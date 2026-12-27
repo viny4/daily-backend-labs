@@ -1,0 +1,83 @@
+{
+  "difficulty": {
+    "straightforward": "Straightforward",
+    "moderate": "Moderate",
+    "hard": "Hard"
+  },
+  "tags": {
+    "autoscaling": "Autoscaling",
+    "backpressure": "Backpressure",
+    "batch-jobs": "Batch jobs",
+    "caching": "Caching",
+    "cdn": "CDN",
+    "compliance": "Compliance",
+    "concurrency": "Concurrency",
+    "connection-pool": "Connection pools",
+    "consistency": "Consistency",
+    "cost": "Cost",
+    "data-structures": "Data structures",
+    "event-loop": "Event loop",
+    "feeds": "Feeds",
+    "graphs": "Graphs",
+    "hot-keys": "Hot keys",
+    "idempotency": "Idempotency",
+    "ids": "ID generation",
+    "indexing": "Indexing",
+    "invalidation": "Cache invalidation",
+    "locking": "Locking",
+    "memory": "Memory",
+    "migrations": "Migrations",
+    "multi-tenancy": "Multi-tenancy",
+    "n-plus-one": "N+1 queries",
+    "networking": "Networking",
+    "object-storage": "Object storage",
+    "observability": "Observability",
+    "ordering": "Ordering",
+    "pagination": "Pagination",
+    "partitioning": "Partitioning",
+    "pre-aggregation": "Pre-aggregation",
+    "query-planning": "Query planning",
+    "queues": "Queues",
+    "ranking": "Ranking",
+    "rate-limiting": "Rate limiting",
+    "real-time": "Real time",
+    "redis-structures": "Redis data structures",
+    "replication": "Replication",
+    "retries": "Retries",
+    "sandboxing": "Sandboxing",
+    "search": "Search",
+    "security": "Security",
+    "serverless": "Serverless",
+    "sharding": "Sharding",
+    "sliding-window": "Sliding windows",
+    "stampede": "Cache stampede",
+    "streaming": "Streaming",
+    "trees": "Trees",
+    "type-safety": "Type safety",
+    "vector-search": "Vector search",
+    "webhooks": "Webhooks",
+    "worker-threads": "Worker threads"
+  },
+  "models": {
+    "queue": {
+      "variants": ["inline", "backlog", "limit", "connections"],
+      "labels": ["item", "source", "service", "target"],
+      "numbers": ["limit", "workers"]
+    },
+    "cache": {
+      "variants": ["uncached", "stampede"],
+      "labels": ["source", "service", "target"],
+      "numbers": []
+    },
+    "index": {
+      "variants": ["filter", "precompute"],
+      "labels": ["table", "summary"],
+      "numbers": ["rows", "reads", "returns"]
+    },
+    "retries": {
+      "variants": ["duplicate", "storm"],
+      "labels": ["item", "source", "service", "target"],
+      "numbers": []
+    }
+  }
+}

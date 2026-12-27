@@ -1,0 +1,31 @@
+{
+  "title": "Payment history times out for the largest customers",
+  "summary": "The query text cannot change, so the fix has to happen inside the database.",
+  "difficulty": "straightforward",
+  "tags": [
+    "indexing",
+    "query-planning"
+  ],
+  "figures": [
+    {
+      "value": "80M+",
+      "label": "payments"
+    },
+    {
+      "value": "5–10 s",
+      "label": "today"
+    },
+    {
+      "value": "500 ms",
+      "label": "target"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "filter",
+    "table": "payments",
+    "rows": 80000000,
+    "reads": 100000,
+    "returns": 50
+  }
+}

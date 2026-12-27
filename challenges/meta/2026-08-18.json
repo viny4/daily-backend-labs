@@ -1,0 +1,20 @@
+{
+  "title": "One slow service makes every dashboard slow",
+  "summary": "The endpoint calls several upstream services one after another, and some of them fail.",
+  "difficulty": "straightforward",
+  "tags": [
+    "concurrency",
+    "retries"
+  ],
+  "figures": [
+    {
+      "value": "5–8 s",
+      "label": "worst latency"
+    },
+    {
+      "value": "1.5 s",
+      "label": "budget"
+    }
+  ],
+  "model": null
+}

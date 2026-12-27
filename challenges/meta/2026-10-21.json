@@ -1,0 +1,31 @@
+{
+  "title": "Pending approvals take 10 seconds to open",
+  "summary": "Administrators page through pending reports from a table with hundreds of millions of rows.",
+  "difficulty": "moderate",
+  "tags": [
+    "caching",
+    "pagination",
+    "invalidation",
+    "multi-tenancy"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "reports"
+    },
+    {
+      "value": "5–10 s",
+      "label": "today"
+    },
+    {
+      "value": "500 ms",
+      "label": "target"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Administrators",
+    "service": "Approvals API"
+  }
+}

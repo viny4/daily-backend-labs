@@ -1,0 +1,29 @@
+{
+  "title": "Previewing an email campaign takes 10 seconds",
+  "summary": "Organizers change a segment again and again, and every preview runs the full query.",
+  "difficulty": "moderate",
+  "tags": [
+    "caching",
+    "invalidation"
+  ],
+  "figures": [
+    {
+      "value": "50M+",
+      "label": "attendees"
+    },
+    {
+      "value": "5–10 s",
+      "label": "per preview"
+    },
+    {
+      "value": "<100 ms",
+      "label": "cached target"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Organizers",
+    "service": "Campaign API"
+  }
+}

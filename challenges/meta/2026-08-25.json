@@ -1,0 +1,29 @@
+{
+  "title": "Payments hit a limit of 100 requests per second",
+  "summary": "The service sends payments as fast as they arrive, so the gateway answers many of them with 429.",
+  "difficulty": "moderate",
+  "tags": [
+    "rate-limiting",
+    "queues",
+    "backpressure"
+  ],
+  "figures": [
+    {
+      "value": "100/s",
+      "label": "gateway limit"
+    },
+    {
+      "value": "429",
+      "label": "error returned"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "limit",
+    "item": "payment",
+    "source": "Transactions",
+    "service": "Payment service",
+    "target": "Payment gateway",
+    "limit": 100
+  }
+}

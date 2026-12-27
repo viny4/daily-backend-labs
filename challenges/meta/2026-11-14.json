@@ -1,0 +1,31 @@
+{
+  "title": "Daily transaction totals for auditors in 5 seconds",
+  "summary": "A 90-day report adds up rows from a 100-million-row table each time and takes up to 30 seconds.",
+  "difficulty": "moderate",
+  "tags": [
+    "pre-aggregation",
+    "batch-jobs",
+    "data-structures"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "transactions"
+    },
+    {
+      "value": "15–30 s",
+      "label": "today"
+    },
+    {
+      "value": "5 s",
+      "label": "budget"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "precompute",
+    "table": "transactions",
+    "summary": "Daily totals",
+    "rows": 100000000
+  }
+}

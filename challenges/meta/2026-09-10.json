@@ -1,0 +1,29 @@
+{
+  "title": "The course progress page takes up to 10 seconds",
+  "summary": "It compares every lesson in a course with a progress table of hundreds of millions of rows.",
+  "difficulty": "moderate",
+  "tags": [
+    "caching",
+    "indexing"
+  ],
+  "figures": [
+    {
+      "value": "50M",
+      "label": "lessons"
+    },
+    {
+      "value": "100M+",
+      "label": "progress rows"
+    },
+    {
+      "value": "<500 ms",
+      "label": "target"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Learners",
+    "service": "Progress API"
+  }
+}

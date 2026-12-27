@@ -1,0 +1,22 @@
+{
+  "title": "Checkout slows down when everyone buys the same item",
+  "summary": "Each order locks one inventory row, so thousands of orders per second wait in line or deadlock.",
+  "difficulty": "hard",
+  "tags": [
+    "locking",
+    "concurrency",
+    "consistency",
+    "queues"
+  ],
+  "figures": [
+    {
+      "value": "1,000+/s",
+      "label": "orders in sales"
+    },
+    {
+      "value": "100M+",
+      "label": "inventory rows"
+    }
+  ],
+  "model": null
+}

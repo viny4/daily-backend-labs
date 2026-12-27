@@ -1,0 +1,25 @@
+{
+  "title": "Monday morning reports overload the database",
+  "summary": "Managers refresh the same availability report, and each run joins millions of rows.",
+  "difficulty": "moderate",
+  "tags": [
+    "caching",
+    "stampede"
+  ],
+  "figures": [
+    {
+      "value": "5–10 s",
+      "label": "per report"
+    },
+    {
+      "value": "1,000+",
+      "label": "departments"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Managers",
+    "service": "Report API"
+  }
+}

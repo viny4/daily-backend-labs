@@ -1,0 +1,29 @@
+{
+  "title": "Notifications arrive hours late during big sales",
+  "summary": "Hundreds of thousands of messages a minute hit one region, and a few busy users block the workers.",
+  "difficulty": "hard",
+  "tags": [
+    "queues",
+    "hot-keys",
+    "idempotency",
+    "backpressure"
+  ],
+  "figures": [
+    {
+      "value": "300,000/min",
+      "label": "at peak"
+    },
+    {
+      "value": "5 min",
+      "label": "delivery budget"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "backlog",
+    "item": "notification",
+    "source": "Scheduler",
+    "service": "Worker",
+    "target": "Email and push"
+  }
+}

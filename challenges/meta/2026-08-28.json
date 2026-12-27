@@ -1,0 +1,29 @@
+{
+  "title": "Secure a payment webhook and survive billing spikes",
+  "summary": "A single Flask server takes sensitive webhooks straight from the internet and falls behind in spikes.",
+  "difficulty": "moderate",
+  "tags": [
+    "webhooks",
+    "security",
+    "queues",
+    "serverless"
+  ],
+  "figures": [
+    {
+      "value": "100,000+",
+      "label": "payments a day"
+    },
+    {
+      "value": "1",
+      "label": "server today"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "inline",
+    "item": "webhook",
+    "source": "Payment gateway",
+    "service": "Flask app",
+    "target": "Database"
+  }
+}

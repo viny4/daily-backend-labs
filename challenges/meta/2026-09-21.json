@@ -1,0 +1,31 @@
+{
+  "title": "Top 100 customers by revenue takes 20 seconds",
+  "summary": "The dashboard sums and sorts a large share of the orders table each time it loads.",
+  "difficulty": "moderate",
+  "tags": [
+    "pre-aggregation",
+    "indexing",
+    "ranking"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "orders"
+    },
+    {
+      "value": "15–20 s",
+      "label": "today"
+    },
+    {
+      "value": "500 ms",
+      "label": "budget"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "precompute",
+    "table": "orders",
+    "summary": "Materialized view",
+    "rows": 100000000
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Latest reading per device, at 100,000 inserts per second",
+  "summary": "Dashboards ask for the newest row of hundreds of devices every few seconds, and the query times out.",
+  "difficulty": "hard",
+  "tags": [
+    "caching",
+    "partitioning",
+    "real-time"
+  ],
+  "figures": [
+    {
+      "value": "100,000/s",
+      "label": "inserts at peak"
+    },
+    {
+      "value": "10 s+",
+      "label": "today"
+    },
+    {
+      "value": "500 ms",
+      "label": "target"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "precompute",
+    "table": "device_telemetry",
+    "summary": "Latest readings in Redis",
+    "rows": 100000000
+  }
+}

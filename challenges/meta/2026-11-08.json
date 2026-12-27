@@ -1,0 +1,26 @@
+{
+  "title": "Unique, ordered IDs for tens of thousands of writes a second",
+  "summary": "One auto-increment counter slows every insert, and IDs must stay in order for each client.",
+  "difficulty": "hard",
+  "tags": [
+    "ids",
+    "ordering",
+    "compliance",
+    "concurrency"
+  ],
+  "figures": [
+    {
+      "value": "500 ms+",
+      "label": "worst insert"
+    },
+    {
+      "value": "10,000+/s",
+      "label": "writes to support"
+    },
+    {
+      "value": "100M+",
+      "label": "audit rows"
+    }
+  ],
+  "model": null
+}

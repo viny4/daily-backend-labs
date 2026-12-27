@@ -1,0 +1,32 @@
+{
+  "title": "Order tracking lags by hours because of constant polling",
+  "summary": "Tens of millions of active orders are checked at a fixed rate, which wastes calls and hits carrier limits.",
+  "difficulty": "hard",
+  "tags": [
+    "rate-limiting",
+    "queues",
+    "retries"
+  ],
+  "figures": [
+    {
+      "value": "10M+",
+      "label": "active orders"
+    },
+    {
+      "value": "Hours",
+      "label": "delay today"
+    },
+    {
+      "value": "<5 min",
+      "label": "target delay"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "limit",
+    "item": "status check",
+    "source": "Active orders",
+    "service": "Tracking service",
+    "target": "Carrier API"
+  }
+}

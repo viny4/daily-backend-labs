@@ -1,0 +1,20 @@
+{
+  "title": "Payment webhooks arrive twice and in the wrong order",
+  "summary": "A refund can arrive before its payment, and each duplicate updates the database again.",
+  "difficulty": "hard",
+  "tags": [
+    "webhooks",
+    "idempotency",
+    "ordering",
+    "queues"
+  ],
+  "figures": [],
+  "model": {
+    "kind": "retries",
+    "variant": "duplicate",
+    "item": "webhook",
+    "source": "Payment gateway",
+    "service": "Webhook handler",
+    "target": "Transactions"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Find one person's files across hundreds of workspaces",
+  "summary": "The query joins workspaces with 500 million documents and takes up to 20 seconds.",
+  "difficulty": "moderate",
+  "tags": [
+    "search",
+    "indexing",
+    "consistency"
+  ],
+  "figures": [
+    {
+      "value": "500M+",
+      "label": "documents"
+    },
+    {
+      "value": "10–20 s",
+      "label": "today"
+    },
+    {
+      "value": "2 s",
+      "label": "target"
+    }
+  ],
+  "model": null
+}

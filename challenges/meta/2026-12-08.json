@@ -1,0 +1,22 @@
+{
+  "title": "Audit logging blocks the Node.js event loop",
+  "summary": "Serializing large batches stalls every request, and the buffer grows until the process crashes.",
+  "difficulty": "hard",
+  "tags": [
+    "event-loop",
+    "backpressure",
+    "memory",
+    "type-safety"
+  ],
+  "figures": [
+    {
+      "value": "5 ms",
+      "label": "longest block allowed"
+    },
+    {
+      "value": "5,000",
+      "label": "events per batch"
+    }
+  ],
+  "model": null
+}

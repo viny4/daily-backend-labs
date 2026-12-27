@@ -1,0 +1,24 @@
+{
+  "title": "One server does every step of video processing",
+  "summary": "Uploads wait while the same machine transcodes, makes thumbnails and reads metadata.",
+  "difficulty": "moderate",
+  "tags": [
+    "serverless",
+    "queues",
+    "object-storage"
+  ],
+  "figures": [
+    {
+      "value": "100+",
+      "label": "uploads at once"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "inline",
+    "item": "video",
+    "source": "Users",
+    "service": "Video server",
+    "target": "S3"
+  }
+}

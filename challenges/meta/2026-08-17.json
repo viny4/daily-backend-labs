@@ -1,0 +1,29 @@
+{
+  "title": "Stock price charts slow down at 100 million rows",
+  "summary": "A query for one symbol over a few months takes up to 2 seconds against a 200 ms objective.",
+  "difficulty": "straightforward",
+  "tags": [
+    "indexing",
+    "query-planning"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "price rows"
+    },
+    {
+      "value": "0.5–2 s",
+      "label": "today"
+    },
+    {
+      "value": "200 ms",
+      "label": "p99 objective"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "filter",
+    "table": "stock_prices",
+    "rows": 100000000
+  }
+}

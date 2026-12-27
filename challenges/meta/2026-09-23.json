@@ -1,0 +1,30 @@
+{
+  "title": "Destination pages miss their 200 ms target",
+  "summary": "Every view reads from a 40-million-row table, and a new trending carousel will add more traffic.",
+  "difficulty": "straightforward",
+  "tags": [
+    "caching",
+    "redis-structures",
+    "ranking"
+  ],
+  "figures": [
+    {
+      "value": "40M+",
+      "label": "destinations"
+    },
+    {
+      "value": "2 s+",
+      "label": "p99 today"
+    },
+    {
+      "value": "200 ms",
+      "label": "p99 target"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Travellers",
+    "service": "Destinations API"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Finding who is free to work takes 20 seconds",
+  "summary": "The report compares flexible preferences in JSON with 500 million scheduled shifts.",
+  "difficulty": "hard",
+  "tags": [
+    "pre-aggregation",
+    "caching",
+    "queues",
+    "multi-tenancy"
+  ],
+  "figures": [
+    {
+      "value": "500M+",
+      "label": "shifts"
+    },
+    {
+      "value": "15–20 s",
+      "label": "today"
+    },
+    {
+      "value": "2–3 s",
+      "label": "target"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "precompute",
+    "table": "shifts",
+    "summary": "Availability cache (Redis)",
+    "rows": 500000000
+  }
+}

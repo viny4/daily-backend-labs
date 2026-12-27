@@ -1,0 +1,25 @@
+{
+  "title": "Course recommendations for 5 million users in 500 ms",
+  "summary": "Matching tags across enrolments and courses takes up to 10 seconds and overloads the database.",
+  "difficulty": "hard",
+  "tags": [
+    "pre-aggregation",
+    "caching",
+    "queues"
+  ],
+  "figures": [
+    {
+      "value": "5M+",
+      "label": "active users"
+    },
+    {
+      "value": "500,000",
+      "label": "courses"
+    },
+    {
+      "value": "<500 ms",
+      "label": "target"
+    }
+  ],
+  "model": null
+}

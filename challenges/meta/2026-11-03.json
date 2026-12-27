@@ -1,0 +1,30 @@
+{
+  "title": "Process 500 MB files without running out of memory",
+  "summary": "Records are validated and forwarded in order, with several large files arriving at once.",
+  "difficulty": "moderate",
+  "tags": [
+    "streaming",
+    "memory",
+    "backpressure",
+    "ordering"
+  ],
+  "figures": [
+    {
+      "value": "500 MB",
+      "label": "file size"
+    },
+    {
+      "value": "256 MB",
+      "label": "memory per task"
+    },
+    {
+      "value": "5 min",
+      "label": "time limit"
+    },
+    {
+      "value": "10",
+      "label": "files at once"
+    }
+  ],
+  "model": null
+}

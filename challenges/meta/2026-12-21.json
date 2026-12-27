@@ -1,0 +1,32 @@
+{
+  "title": "An emissions report stops sensor data from being saved",
+  "summary": "Heavy reports use all the CPU, so writes slow from 15 ms to 3 seconds and readings are lost.",
+  "difficulty": "hard",
+  "tags": [
+    "indexing",
+    "partitioning",
+    "pre-aggregation",
+    "migrations"
+  ],
+  "figures": [
+    {
+      "value": "180M",
+      "label": "readings"
+    },
+    {
+      "value": "15 ms → 3 s",
+      "label": "write latency"
+    },
+    {
+      "value": "<50 ms",
+      "label": "p99 write target"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "precompute",
+    "table": "facility_emissions",
+    "summary": "Daily averages",
+    "rows": 180000000
+  }
+}

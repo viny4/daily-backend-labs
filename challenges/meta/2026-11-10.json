@@ -1,0 +1,30 @@
+{
+  "title": "Plan changes fail when the payment gateway slows down",
+  "summary": "The API calls the gateway inside the request, and the gateway accepts only 10 calls per second.",
+  "difficulty": "moderate",
+  "tags": [
+    "rate-limiting",
+    "queues",
+    "retries",
+    "idempotency"
+  ],
+  "figures": [
+    {
+      "value": "10/s",
+      "label": "gateway limit"
+    },
+    {
+      "value": "429",
+      "label": "errors at month end"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "limit",
+    "item": "plan change",
+    "source": "Customers",
+    "service": "Subscription API",
+    "target": "Payment gateway",
+    "limit": 10
+  }
+}

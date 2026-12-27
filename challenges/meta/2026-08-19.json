@@ -1,0 +1,29 @@
+{
+  "title": "An N+1 query makes the dashboard list take 5 seconds",
+  "summary": "The list runs one count query per dashboard. Counts may be up to five minutes old.",
+  "difficulty": "straightforward",
+  "tags": [
+    "caching",
+    "n-plus-one"
+  ],
+  "figures": [
+    {
+      "value": "5 s+",
+      "label": "at peak"
+    },
+    {
+      "value": "500 ms",
+      "label": "target"
+    },
+    {
+      "value": "5 min",
+      "label": "staleness allowed"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Users",
+    "service": "Dashboard API"
+  }
+}

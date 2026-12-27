@@ -1,0 +1,26 @@
+{
+  "title": "Parse 500 MB bank files in a 512 MB container",
+  "summary": "Large statements crash the process and stall the other requests it is serving.",
+  "difficulty": "hard",
+  "tags": [
+    "streaming",
+    "memory",
+    "event-loop",
+    "backpressure"
+  ],
+  "figures": [
+    {
+      "value": "500 MB",
+      "label": "largest file"
+    },
+    {
+      "value": "512 MB",
+      "label": "container limit"
+    },
+    {
+      "value": "10 ms",
+      "label": "longest block allowed"
+    }
+  ],
+  "model": null
+}

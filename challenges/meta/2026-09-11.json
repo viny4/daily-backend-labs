@@ -1,0 +1,32 @@
+{
+  "title": "IoT events time out when devices are busiest",
+  "summary": "One server validates each event and writes it to PostgreSQL before it answers.",
+  "difficulty": "moderate",
+  "tags": [
+    "queues",
+    "serverless",
+    "backpressure"
+  ],
+  "figures": [
+    {
+      "value": "5,000/s",
+      "label": "events at peak"
+    },
+    {
+      "value": "5 s+",
+      "label": "p99 latency"
+    },
+    {
+      "value": "504",
+      "label": "gateway errors"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "inline",
+    "item": "event",
+    "source": "Devices",
+    "service": "Node.js server",
+    "target": "PostgreSQL"
+  }
+}

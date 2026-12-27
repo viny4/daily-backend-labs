@@ -1,0 +1,25 @@
+{
+  "title": "The nightly report needs 8 hours instead of 4",
+  "summary": "One large server reads the whole data lake, and a bigger server is no longer affordable.",
+  "difficulty": "moderate",
+  "tags": [
+    "batch-jobs",
+    "serverless",
+    "cost"
+  ],
+  "figures": [
+    {
+      "value": "7–8 h",
+      "label": "worst run"
+    },
+    {
+      "value": "4 h",
+      "label": "window today"
+    },
+    {
+      "value": "2 h",
+      "label": "new target"
+    }
+  ],
+  "model": null
+}

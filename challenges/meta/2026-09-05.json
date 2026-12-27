@@ -1,0 +1,25 @@
+{
+  "title": "Archive old tickets without hurting the live database",
+  "summary": "A daily job loads every eligible ticket at once and hits timeouts and memory limits.",
+  "difficulty": "moderate",
+  "tags": [
+    "batch-jobs",
+    "pagination",
+    "indexing"
+  ],
+  "figures": [
+    {
+      "value": "10M+",
+      "label": "tickets"
+    },
+    {
+      "value": "512 MB",
+      "label": "memory budget"
+    },
+    {
+      "value": "30 min",
+      "label": "time limit"
+    }
+  ],
+  "model": null
+}

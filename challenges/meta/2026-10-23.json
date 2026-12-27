@@ -1,0 +1,33 @@
+{
+  "title": "Overnight reports spill into business hours",
+  "summary": "Servers sized for the peak sit idle all day, and each large file is uploaded in a single call.",
+  "difficulty": "moderate",
+  "tags": [
+    "batch-jobs",
+    "object-storage",
+    "cost",
+    "serverless"
+  ],
+  "figures": [
+    {
+      "value": "8–10 h",
+      "label": "run today"
+    },
+    {
+      "value": "4 h",
+      "label": "deadline"
+    },
+    {
+      "value": "100 MB",
+      "label": "largest report"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "backlog",
+    "item": "report",
+    "source": "Customers due tonight",
+    "service": "Worker",
+    "target": "S3"
+  }
+}

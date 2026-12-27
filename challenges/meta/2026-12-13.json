@@ -1,0 +1,33 @@
+{
+  "title": "Retries without backoff turn a short outage into a long one",
+  "summary": "After a four-minute network split, every worker retried at once and filled the connection pools.",
+  "difficulty": "hard",
+  "tags": [
+    "retries",
+    "idempotency",
+    "connection-pool",
+    "backpressure"
+  ],
+  "figures": [
+    {
+      "value": "45,000/min",
+      "label": "requests at peak"
+    },
+    {
+      "value": "4 min",
+      "label": "broker outage"
+    },
+    {
+      "value": "60 s",
+      "label": "between batches"
+    }
+  ],
+  "model": {
+    "kind": "retries",
+    "variant": "storm",
+    "item": "batch",
+    "source": "Message queue",
+    "service": "Workers",
+    "target": "PostgreSQL"
+  }
+}

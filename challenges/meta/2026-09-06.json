@@ -1,0 +1,18 @@
+{
+  "title": "Drag and drop floods the settings table with updates",
+  "summary": "Each drag writes several rows for one user, which causes deadlocks and stale reads elsewhere.",
+  "difficulty": "hard",
+  "tags": [
+    "locking",
+    "queues",
+    "consistency",
+    "caching"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "settings rows"
+    }
+  ],
+  "model": null
+}

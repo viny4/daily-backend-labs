@@ -1,0 +1,34 @@
+{
+  "title": "Weekly expense counts are recalculated at every login",
+  "summary": "Old weeks never change and the current week changes all day, but the dashboard recounts both.",
+  "difficulty": "moderate",
+  "tags": [
+    "caching",
+    "invalidation",
+    "pre-aggregation"
+  ],
+  "figures": [
+    {
+      "value": "10M+",
+      "label": "reports"
+    },
+    {
+      "value": "5–10 s",
+      "label": "today"
+    },
+    {
+      "value": "500 ms",
+      "label": "target"
+    },
+    {
+      "value": "5 min",
+      "label": "staleness, current week"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Administrators",
+    "service": "Dashboard API"
+  }
+}
