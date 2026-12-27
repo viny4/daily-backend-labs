@@ -26,9 +26,22 @@ Requirements:
 - Where a plausible-looking approach is wrong, say so and say why. Knowing
   which obvious answer fails is most of the value.
 
-Style:
+Structure:
 
 - Start at `###` for section headings — a `##` heading is added above you.
+- One numbered section per deliverable, with the same numbers: `### 1. …`
+  answers deliverable 1, `### 2. …` answers deliverable 2. The website shows
+  each deliverable with its own answer, and it matches them by number.
+- Everything else comes after those, under `###` headings without a number:
+  the trade-offs, what breaks at ten times the scale, the approaches that fail.
+- The last heading is `### Going further`.
+- Draw architecture and flow diagrams as a Mermaid `flowchart` in a ```mermaid
+  block, never as ASCII art. Put every label in double quotes:
+  `A["API (Node.js)"] -->|"POST /events"| B[("PostgreSQL")]`. Do not add
+  colours or styles.
+
+Style:
+
 - Be concrete. Real numbers, real column names, real command lines.
 - No preamble, no "great question", no closing summary. Begin with the answer.
 - Return Markdown only.
