@@ -68,17 +68,20 @@ models** — a queue, a cache, a table with an index, repeated messages — the 
 starts with a small simulation of the system: change the load, stop the database,
 then switch to the fixed design and see what is different.
 
-**Cloudflare Pages** publishes it. It is connected to this repository and builds
-`main` after each merge. Each pull request gets a preview with its own address,
-so a challenge can be read as a page before it is merged. The settings:
+**Cloudflare** publishes it. It is connected to this repository and builds `main`
+after each merge. Each pull request gets a preview with its own address, so a
+challenge can be read as a page before it is merged.
+[`site/wrangler.jsonc`](site/wrangler.jsonc) says what to upload. The rest is set
+in the dashboard, under **Workers & Pages → Create application → From Git
+repository**:
 
 | Setting | Value |
 | --- | --- |
-| Production branch | `main` |
-| Framework preset | None |
+| Project name | `daily-backend-labs` |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
-| Root directory (advanced) → Path | `site` |
+| Deploy command | `npx wrangler deploy` |
+| Enable Preview builds | on |
+| Advanced settings → Path | `site` |
 
 `.github/workflows/site.yml` only tests. Cloudflare does not wait for it. When a
 build fails, the last version of the site stays online.

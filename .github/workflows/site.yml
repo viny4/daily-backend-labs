@@ -2,7 +2,7 @@ name: Site
 
 # Tests the site and the generator, for each pull request and again on main.
 #
-# Nothing is published from here. Cloudflare Pages is connected to this
+# Nothing is published from here. Cloudflare is connected to this
 # repository: it builds main into the public site, and each pull request into a
 # preview with its own address. It does not wait for these tests. Its settings
 # are in the README.

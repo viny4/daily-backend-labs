@@ -38,8 +38,8 @@ ids it prints.
 3. Optionally set a repository *variable* `GEMINI_MODEL` to pin a model
 4. **Actions → Daily challenge → Run workflow** to test it without waiting for
    the 09:00 schedule
-5. For the site, import the repository into Cloudflare Pages with the settings
-   under [The site](../README.md#the-site)
+5. For the site, connect the repository in Cloudflare with the settings under
+   [The site](../README.md#the-site)
 
 The schedule is `30 3 * * *` (03:30 UTC = 09:00 IST). GitHub's cron is
 best-effort and can lag under load, so treat it as "some time in the morning".

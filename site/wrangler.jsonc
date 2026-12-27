@@ -1,0 +1,10 @@
+// Cloudflare reads this file when it publishes the site. The name has to be the
+// name of the project in its dashboard.
+{
+  "name": "daily-backend-labs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

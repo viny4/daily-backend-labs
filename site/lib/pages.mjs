@@ -1,6 +1,6 @@
 // HTML templates. All links are relative, so the site works at a domain root
 // or under /repo-name/. They name folders, not the index.html in them, because
-// Cloudflare Pages answers the long form with a redirect.
+// Cloudflare answers the long form with a redirect.
 import { vocabulary } from "./details.mjs";
 import { icon } from "./icons.mjs";
 import { livePanel } from "./live.mjs";
