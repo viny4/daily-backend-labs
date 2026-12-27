@@ -1,0 +1,30 @@
+{
+  "title": "An activity feed with 10,000 new events per second",
+  "summary": "The last 50 activities of a large project take up to 5 seconds, and client-wide analytics time out.",
+  "difficulty": "hard",
+  "tags": [
+    "feeds",
+    "partitioning",
+    "caching",
+    "queues"
+  ],
+  "figures": [
+    {
+      "value": "500M+",
+      "label": "events"
+    },
+    {
+      "value": "5,000–10,000/s",
+      "label": "writes at peak"
+    },
+    {
+      "value": "3–5 s",
+      "label": "today"
+    },
+    {
+      "value": "100 ms",
+      "label": "target"
+    }
+  ],
+  "model": null
+}

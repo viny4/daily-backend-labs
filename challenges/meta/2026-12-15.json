@@ -1,0 +1,18 @@
+{
+  "title": "Templates and signatures block the event loop",
+  "summary": "CPU work and unlimited parallel calls push p99 latency past 4.5 seconds and crash containers.",
+  "difficulty": "hard",
+  "tags": [
+    "event-loop",
+    "worker-threads",
+    "concurrency",
+    "retries"
+  ],
+  "figures": [
+    {
+      "value": "4.5 s+",
+      "label": "p99 latency"
+    }
+  ],
+  "model": null
+}

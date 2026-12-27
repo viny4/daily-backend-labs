@@ -1,0 +1,24 @@
+{
+  "title": "Find assets nobody has used for 90 days",
+  "summary": "The weekly audit loads 5 million assets and filters them in application code.",
+  "difficulty": "straightforward",
+  "tags": [
+    "indexing",
+    "query-planning"
+  ],
+  "figures": [
+    {
+      "value": "5M+",
+      "label": "assets per client"
+    },
+    {
+      "value": "Minutes",
+      "label": "today"
+    },
+    {
+      "value": "5 s",
+      "label": "target"
+    }
+  ],
+  "model": null
+}

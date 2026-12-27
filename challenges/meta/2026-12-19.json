@@ -1,0 +1,28 @@
+{
+  "title": "Trace every policy affected by one failed audit",
+  "summary": "Following 850,000 links in recursive Python blocks a worker for 4.5 seconds.",
+  "difficulty": "hard",
+  "tags": [
+    "graphs",
+    "memory"
+  ],
+  "figures": [
+    {
+      "value": "150,000",
+      "label": "policies"
+    },
+    {
+      "value": "850,000",
+      "label": "links"
+    },
+    {
+      "value": "4.5 s",
+      "label": "today"
+    },
+    {
+      "value": "150 ms",
+      "label": "p95 target"
+    }
+  ],
+  "model": null
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Importing 500,000 employees times out at 30 seconds",
+  "summary": "The upload is processed inside the request, so large files hit the load balancer's limit or exhaust memory.",
+  "difficulty": "moderate",
+  "tags": [
+    "queues",
+    "batch-jobs",
+    "streaming"
+  ],
+  "figures": [
+    {
+      "value": "500,000",
+      "label": "rows per file"
+    },
+    {
+      "value": "30 s",
+      "label": "load balancer limit"
+    },
+    {
+      "value": "15M",
+      "label": "employee rows"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "inline",
+    "item": "import",
+    "source": "HR admins",
+    "service": "API",
+    "target": "PostgreSQL"
+  }
+}

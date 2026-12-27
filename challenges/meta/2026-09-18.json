@@ -1,0 +1,29 @@
+{
+  "title": "Image resizing blocks profile uploads",
+  "summary": "The API creates every image size before it answers, so uploads time out at peak.",
+  "difficulty": "straightforward",
+  "tags": [
+    "serverless",
+    "queues",
+    "object-storage",
+    "event-loop"
+  ],
+  "figures": [
+    {
+      "value": "20 MB",
+      "label": "largest image"
+    },
+    {
+      "value": "500 ms",
+      "label": "response target"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "inline",
+    "item": "image",
+    "source": "Users",
+    "service": "API",
+    "target": "S3"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Sum emissions across a tree of 250,000 facilities",
+  "summary": "A node with 45,000 descendants takes 6 seconds to add up, and the tree keeps changing.",
+  "difficulty": "hard",
+  "tags": [
+    "trees",
+    "pre-aggregation",
+    "indexing"
+  ],
+  "figures": [
+    {
+      "value": "250,000",
+      "label": "facilities"
+    },
+    {
+      "value": "45,000",
+      "label": "descendants"
+    },
+    {
+      "value": "6.2 s",
+      "label": "today"
+    }
+  ],
+  "model": null
+}

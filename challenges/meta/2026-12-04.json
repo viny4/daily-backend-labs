@@ -1,0 +1,29 @@
+{
+  "title": "Scaling out containers exhausts database connections",
+  "summary": "A burst of 500 scans starts hundreds of tasks that each need a minute to boot and a connection.",
+  "difficulty": "hard",
+  "tags": [
+    "connection-pool",
+    "autoscaling",
+    "queues",
+    "cost"
+  ],
+  "figures": [
+    {
+      "value": "500",
+      "label": "requests in a burst"
+    },
+    {
+      "value": "45–60 s",
+      "label": "task start time"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "connections",
+    "item": "scan",
+    "source": "Scan requests",
+    "service": "Fargate tasks",
+    "target": "RDS PostgreSQL"
+  }
+}

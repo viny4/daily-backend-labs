@@ -1,0 +1,29 @@
+{
+  "title": "Search 15 million image vectors in 150 ms",
+  "summary": "Every search compares all vectors and keeps the database at 100% CPU.",
+  "difficulty": "hard",
+  "tags": [
+    "vector-search",
+    "indexing",
+    "memory"
+  ],
+  "figures": [
+    {
+      "value": "15M",
+      "label": "vectors"
+    },
+    {
+      "value": "512",
+      "label": "dimensions"
+    },
+    {
+      "value": "2.2 s",
+      "label": "today"
+    },
+    {
+      "value": "150 ms",
+      "label": "budget"
+    }
+  ],
+  "model": null
+}

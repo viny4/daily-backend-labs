@@ -1,0 +1,35 @@
+{
+  "title": "Find the right approvers in under 150 ms",
+  "summary": "Each contract runs a chain of queries over 1.2 million rules, and rule changes must apply within 5 seconds.",
+  "difficulty": "hard",
+  "tags": [
+    "caching",
+    "invalidation",
+    "multi-tenancy",
+    "compliance"
+  ],
+  "figures": [
+    {
+      "value": "1.2M",
+      "label": "active rules"
+    },
+    {
+      "value": "450/s",
+      "label": "evaluations at peak"
+    },
+    {
+      "value": "2.2 s",
+      "label": "p99 today"
+    },
+    {
+      "value": "150 ms",
+      "label": "p99 target"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Contracts",
+    "service": "Approval service"
+  }
+}

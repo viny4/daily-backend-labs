@@ -1,0 +1,24 @@
+{
+  "title": "Attachments stored in PostgreSQL slow every ticket",
+  "summary": "Opening a ticket loads its files from the database through the application's memory.",
+  "difficulty": "straightforward",
+  "tags": [
+    "object-storage",
+    "security"
+  ],
+  "figures": [
+    {
+      "value": "3–5 s",
+      "label": "ticket load time"
+    },
+    {
+      "value": "100+ GB",
+      "label": "attachment table"
+    },
+    {
+      "value": "50 MB",
+      "label": "largest file to support"
+    }
+  ],
+  "model": null
+}

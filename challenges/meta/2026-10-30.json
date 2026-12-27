@@ -1,0 +1,26 @@
+{
+  "title": "Move audit logs out of the main database",
+  "summary": "Audit writes slow down everything else, and seven years of history must be kept.",
+  "difficulty": "moderate",
+  "tags": [
+    "compliance",
+    "queues",
+    "object-storage",
+    "cost"
+  ],
+  "figures": [
+    {
+      "value": "5,000/s",
+      "label": "writes at peak"
+    },
+    {
+      "value": "90 days",
+      "label": "of active use"
+    },
+    {
+      "value": "7 years",
+      "label": "retention"
+    }
+  ],
+  "model": null
+}

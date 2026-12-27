@@ -1,0 +1,33 @@
+{
+  "title": "A discount API allows only 10 requests per second",
+  "summary": "Bursts of hundreds of requests per second wait in memory until the service runs out of it.",
+  "difficulty": "moderate",
+  "tags": [
+    "rate-limiting",
+    "queues",
+    "backpressure"
+  ],
+  "figures": [
+    {
+      "value": "10/s",
+      "label": "provider limit"
+    },
+    {
+      "value": "100+/s",
+      "label": "incoming bursts"
+    },
+    {
+      "value": "0.5–1.5 s",
+      "label": "provider latency"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "limit",
+    "item": "discount request",
+    "source": "Checkout",
+    "service": "Discount service",
+    "target": "Discount provider",
+    "limit": 10
+  }
+}

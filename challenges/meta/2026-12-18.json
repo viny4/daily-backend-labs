@@ -1,0 +1,21 @@
+{
+  "title": "Builds with no internet access and private caches",
+  "summary": "Build tasks download packages from the public internet. Caches must last but never mix tenants.",
+  "difficulty": "hard",
+  "tags": [
+    "networking",
+    "security",
+    "multi-tenancy"
+  ],
+  "figures": [
+    {
+      "value": "500",
+      "label": "parallel builds"
+    },
+    {
+      "value": "0",
+      "label": "internet access allowed"
+    }
+  ],
+  "model": null
+}

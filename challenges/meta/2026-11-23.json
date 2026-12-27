@@ -1,0 +1,25 @@
+{
+  "title": "Most viewed products, per store, for any date range",
+  "summary": "Counting views takes up to 10 seconds for large stores and uses up the connection pool.",
+  "difficulty": "moderate",
+  "tags": [
+    "indexing",
+    "ranking",
+    "multi-tenancy"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "views"
+    },
+    {
+      "value": "5–10 s",
+      "label": "today"
+    },
+    {
+      "value": "500 ms",
+      "label": "budget"
+    }
+  ],
+  "model": null
+}

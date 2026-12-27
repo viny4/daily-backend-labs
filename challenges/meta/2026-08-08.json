@@ -1,0 +1,27 @@
+{
+  "title": "Recent orders plus a product total in under 100 ms",
+  "summary": "Show a customer's latest orders and how many units of one product they contain, without changing existing tables.",
+  "difficulty": "hard",
+  "tags": [
+    "indexing",
+    "pre-aggregation",
+    "consistency"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "line items"
+    },
+    {
+      "value": "<100 ms",
+      "label": "target"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "precompute",
+    "table": "line_items",
+    "summary": "Customer product totals",
+    "rows": 100000000
+  }
+}

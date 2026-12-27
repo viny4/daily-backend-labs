@@ -1,0 +1,21 @@
+{
+  "title": "Merge user settings with tenant defaults in 50 ms",
+  "summary": "Users override their tenant's defaults, and combining both now takes hundreds of milliseconds.",
+  "difficulty": "moderate",
+  "tags": [
+    "data-structures",
+    "indexing",
+    "multi-tenancy"
+  ],
+  "figures": [
+    {
+      "value": "50 ms",
+      "label": "p99 target"
+    },
+    {
+      "value": "100+",
+      "label": "keys per tenant"
+    }
+  ],
+  "model": null
+}

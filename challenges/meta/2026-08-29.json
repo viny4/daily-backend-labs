@@ -1,0 +1,30 @@
+{
+  "title": "Trending posts over the last 24 hours, in 100 ms",
+  "summary": "New comments keep arriving and old ones keep expiring while the top 100 refreshes every 30 seconds.",
+  "difficulty": "hard",
+  "tags": [
+    "sliding-window",
+    "ranking",
+    "redis-structures"
+  ],
+  "figures": [
+    {
+      "value": "100 ms",
+      "label": "target"
+    },
+    {
+      "value": "30 s",
+      "label": "refresh"
+    },
+    {
+      "value": "24 h",
+      "label": "window"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "precompute",
+    "table": "comments",
+    "summary": "Redis sorted set"
+  }
+}

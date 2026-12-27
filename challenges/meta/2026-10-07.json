@@ -1,0 +1,29 @@
+{
+  "title": "Related articles make every page slow",
+  "summary": "Loading 5 to 10 related articles takes up to 800 ms, although the list rarely changes.",
+  "difficulty": "straightforward",
+  "tags": [
+    "caching",
+    "invalidation"
+  ],
+  "figures": [
+    {
+      "value": "500–800 ms",
+      "label": "related section"
+    },
+    {
+      "value": "1 s",
+      "label": "page budget"
+    },
+    {
+      "value": "50M+",
+      "label": "articles"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Readers",
+    "service": "Article API"
+  }
+}

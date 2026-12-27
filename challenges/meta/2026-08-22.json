@@ -1,0 +1,24 @@
+{
+  "title": "Counting unique completed lessons across 100 courses",
+  "summary": "The dashboard builds a set course by course and takes over 5 seconds for busy students.",
+  "difficulty": "straightforward",
+  "tags": [
+    "data-structures",
+    "memory"
+  ],
+  "figures": [
+    {
+      "value": "100",
+      "label": "courses per student"
+    },
+    {
+      "value": "500",
+      "label": "lessons per course"
+    },
+    {
+      "value": "5 s+",
+      "label": "load time"
+    }
+  ],
+  "model": null
+}

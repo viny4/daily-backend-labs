@@ -1,0 +1,25 @@
+{
+  "title": "Group thousands of menu items in under 100 ms",
+  "summary": "The server loads a whole menu and groups it in memory, which is slow for large restaurants.",
+  "difficulty": "straightforward",
+  "tags": [
+    "data-structures",
+    "indexing",
+    "memory"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "menu items"
+    },
+    {
+      "value": "500 ms+",
+      "label": "latency today"
+    },
+    {
+      "value": "100 ms",
+      "label": "budget"
+    }
+  ],
+  "model": null
+}

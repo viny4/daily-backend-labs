@@ -1,0 +1,30 @@
+{
+  "title": "Popular product reviews exhaust the connection pool",
+  "summary": "Thousands of requests per second read the same reviews from a 50-million-row table, and other pages start to fail.",
+  "difficulty": "moderate",
+  "tags": [
+    "caching",
+    "stampede",
+    "connection-pool"
+  ],
+  "figures": [
+    {
+      "value": "50M+",
+      "label": "reviews"
+    },
+    {
+      "value": "1,000+/s",
+      "label": "requests at peak"
+    },
+    {
+      "value": "503",
+      "label": "errors elsewhere"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Shoppers",
+    "service": "Reviews API"
+  }
+}

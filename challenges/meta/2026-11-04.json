@@ -1,0 +1,30 @@
+{
+  "title": "A team calendar reads a month of shifts every time",
+  "summary": "Showing 50 employees for 30 days takes up to 8 seconds, and any shift can change during the day.",
+  "difficulty": "moderate",
+  "tags": [
+    "caching",
+    "invalidation",
+    "redis-structures"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "shifts"
+    },
+    {
+      "value": "5–8 s",
+      "label": "today"
+    },
+    {
+      "value": "500 ms",
+      "label": "target"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Managers",
+    "service": "Calendar API"
+  }
+}

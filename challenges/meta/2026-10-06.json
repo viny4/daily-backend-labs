@@ -1,0 +1,29 @@
+{
+  "title": "An event pipeline waits on every metadata lookup",
+  "summary": "Each event blocks while its user data loads, so the backlog and memory grow at peak.",
+  "difficulty": "hard",
+  "tags": [
+    "event-loop",
+    "worker-threads",
+    "backpressure",
+    "streaming"
+  ],
+  "figures": [
+    {
+      "value": "10,000/s",
+      "label": "events to handle"
+    },
+    {
+      "value": "50 ms",
+      "label": "p99 budget"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "backlog",
+    "item": "event",
+    "source": "Event stream",
+    "service": "Processor",
+    "target": "Analytics"
+  }
+}

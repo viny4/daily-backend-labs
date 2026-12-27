@@ -1,0 +1,30 @@
+{
+  "title": "Daily digest emails no longer finish in 4 hours",
+  "summary": "One batch job reads every user's day of activity and sends the email, one user at a time.",
+  "difficulty": "hard",
+  "tags": [
+    "batch-jobs",
+    "queues",
+    "pre-aggregation",
+    "idempotency"
+  ],
+  "figures": [
+    {
+      "value": "4 h",
+      "label": "send window"
+    },
+    {
+      "value": "10M+",
+      "label": "events added daily"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "backlog",
+    "item": "digest",
+    "source": "Users due today",
+    "service": "Worker",
+    "target": "Email service",
+    "workers": 1
+  }
+}

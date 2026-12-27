@@ -1,0 +1,30 @@
+{
+  "title": "Live stock levels on a 50-million-row product table",
+  "summary": "Every product page reads stock from the database, while orders change it hundreds of times a second.",
+  "difficulty": "moderate",
+  "tags": [
+    "caching",
+    "invalidation",
+    "consistency"
+  ],
+  "figures": [
+    {
+      "value": "50M+",
+      "label": "products"
+    },
+    {
+      "value": "100+/s",
+      "label": "stock updates"
+    },
+    {
+      "value": "80%+",
+      "label": "database CPU"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Shoppers",
+    "service": "Product API"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Process bank transactions exactly once",
+  "summary": "The system must survive restarts and network partitions at 20,000 transactions per second.",
+  "difficulty": "hard",
+  "tags": [
+    "idempotency",
+    "consistency",
+    "queues",
+    "ordering"
+  ],
+  "figures": [
+    {
+      "value": "5,000/s",
+      "label": "average"
+    },
+    {
+      "value": "20,000/s",
+      "label": "peak bursts"
+    },
+    {
+      "value": "1",
+      "label": "database today"
+    }
+  ],
+  "model": {
+    "kind": "retries",
+    "variant": "duplicate",
+    "item": "transaction",
+    "source": "Client apps",
+    "service": "Transaction service",
+    "target": "Account ledger"
+  }
+}

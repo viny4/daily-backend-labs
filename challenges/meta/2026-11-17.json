@@ -1,0 +1,20 @@
+{
+  "title": "Malformed events corrupt data further down the line",
+  "summary": "Events are checked loosely at run time, so a bad schema from one client took hours to trace.",
+  "difficulty": "moderate",
+  "tags": [
+    "type-safety",
+    "streaming"
+  ],
+  "figures": [
+    {
+      "value": "5,000/s",
+      "label": "average events"
+    },
+    {
+      "value": "20,000/s",
+      "label": "peak"
+    }
+  ],
+  "model": null
+}

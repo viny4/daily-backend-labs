@@ -1,0 +1,32 @@
+{
+  "title": "Checkout waits for the payment provider",
+  "summary": "Each payment is one long call, so provider limits and outages turn into failed orders.",
+  "difficulty": "moderate",
+  "tags": [
+    "queues",
+    "rate-limiting",
+    "retries"
+  ],
+  "figures": [
+    {
+      "value": "3 s+",
+      "label": "checkout at peak"
+    },
+    {
+      "value": "500 ms",
+      "label": "before the launch"
+    },
+    {
+      "value": "10,000+/min",
+      "label": "payments to support"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "inline",
+    "item": "payment",
+    "source": "Customers",
+    "service": "Payment API",
+    "target": "Payment gateway"
+  }
+}

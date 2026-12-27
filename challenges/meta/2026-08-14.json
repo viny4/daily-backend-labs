@@ -1,0 +1,32 @@
+{
+  "title": "Event ingestion drops data when traffic peaks",
+  "summary": "One API endpoint validates and writes every device event to PostgreSQL, and loses events in a spike.",
+  "difficulty": "moderate",
+  "tags": [
+    "queues",
+    "backpressure",
+    "serverless"
+  ],
+  "figures": [
+    {
+      "value": "10,000/s",
+      "label": "sustained events"
+    },
+    {
+      "value": "50,000/s",
+      "label": "peak bursts"
+    },
+    {
+      "value": "0",
+      "label": "events may be lost"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "inline",
+    "item": "event",
+    "source": "Devices",
+    "service": "API",
+    "target": "PostgreSQL"
+  }
+}

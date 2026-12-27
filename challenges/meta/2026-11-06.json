@@ -1,0 +1,33 @@
+{
+  "title": "A few huge reports hold up everyone else's",
+  "summary": "Large jobs need far more CPU and memory, and the workers do not scale fast enough at month end.",
+  "difficulty": "hard",
+  "tags": [
+    "queues",
+    "autoscaling",
+    "batch-jobs",
+    "cost"
+  ],
+  "figures": [
+    {
+      "value": "Hours",
+      "label": "delay at peak"
+    },
+    {
+      "value": "10 min",
+      "label": "average target"
+    },
+    {
+      "value": "30 min",
+      "label": "p99 target"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "backlog",
+    "item": "report",
+    "source": "Report requests",
+    "service": "Worker",
+    "target": "S3"
+  }
+}

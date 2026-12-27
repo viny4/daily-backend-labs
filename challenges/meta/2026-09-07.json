@@ -1,0 +1,32 @@
+{
+  "title": "Busy providers cannot open their booking schedule",
+  "summary": "One week of bookings is fast for small providers and takes up to 10 seconds for popular ones.",
+  "difficulty": "straightforward",
+  "tags": [
+    "indexing",
+    "query-planning",
+    "pagination"
+  ],
+  "figures": [
+    {
+      "value": "50M+",
+      "label": "bookings"
+    },
+    {
+      "value": "5–10 s",
+      "label": "for popular providers"
+    },
+    {
+      "value": "50",
+      "label": "rows returned"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "filter",
+    "table": "bookings",
+    "rows": 50000000,
+    "reads": 100000,
+    "returns": 50
+  }
+}

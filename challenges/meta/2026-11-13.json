@@ -1,0 +1,20 @@
+{
+  "title": "Large uploads overload the API servers",
+  "summary": "Files up to 500 MB pass through the application on their way to S3, which costs CPU and memory.",
+  "difficulty": "moderate",
+  "tags": [
+    "object-storage",
+    "security"
+  ],
+  "figures": [
+    {
+      "value": "500 MB",
+      "label": "largest file"
+    },
+    {
+      "value": "1,000+",
+      "label": "clients"
+    }
+  ],
+  "model": null
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Sliding-window statistics for every sensor",
+  "summary": "Each device needs the average, minimum and maximum of its last readings without querying a database.",
+  "difficulty": "moderate",
+  "tags": [
+    "sliding-window",
+    "streaming",
+    "data-structures"
+  ],
+  "figures": [
+    {
+      "value": "100–1,000",
+      "label": "readings per window"
+    },
+    {
+      "value": "10–50 ms",
+      "label": "update budget"
+    },
+    {
+      "value": "100,000+",
+      "label": "active devices"
+    }
+  ],
+  "model": null
+}

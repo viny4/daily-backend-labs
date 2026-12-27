@@ -1,0 +1,27 @@
+{
+  "title": "Thousands of dispatchers recompute the same route",
+  "summary": "When one popular route expires from the cache, everyone runs the same expensive query at once.",
+  "difficulty": "moderate",
+  "tags": [
+    "stampede",
+    "caching",
+    "concurrency",
+    "invalidation"
+  ],
+  "figures": [
+    {
+      "value": "95%",
+      "label": "database CPU"
+    },
+    {
+      "value": "120 ms → 4.5 s",
+      "label": "response time"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "stampede",
+    "source": "Dispatchers",
+    "service": "Route API"
+  }
+}
