@@ -1,0 +1,54 @@
+name: Site
+
+# Tests the site and the generator, for each pull request and again on main.
+#
+# Nothing is published from here. Cloudflare Pages is connected to this
+# repository: it builds main into the public site, and each pull request into a
+# preview with its own address. It does not wait for these tests. Its settings
+# are in the README.
+
+on:
+  push:
+    branches: [main]
+    paths: ["challenges/**", "site/**", "scripts/**", "prompts/**", ".github/workflows/site.yml"]
+  pull_request:
+    paths: ["challenges/**", "site/**", "scripts/**", "prompts/**", ".github/workflows/site.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# When several challenges are merged quickly, only the newest state matters.
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Cloudflare reads the same file, so both build with the same version.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: site/.node-version
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install
+        run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: site
+
+      - name: Test the site
+        run: npm test
+        working-directory: site
+
+      # The generator and the site share the list of tags and live models.
+      - name: Test the generator
+        run: python3 -m unittest discover -s scripts -p "test_*.py"
+
+      - name: Build
+        run: npm run build
+        working-directory: site

@@ -11,7 +11,8 @@ The question and the answer are two separate API calls. The first writes the
 problem from a production scenario; the second is handed that problem and has to
 solve it. Generating both at once produces a question shaped around a convenient
 answer, which is backwards — the scenario should come first and the answer
-should have to deal with it.
+should have to deal with it. A third, small call then writes the title, tags and
+key numbers that the site shows.
 
 Answers are generated, so they are occasionally confidently wrong. The pull
 request is where that gets caught — read the answer critically rather than
@@ -38,9 +39,10 @@ with a "going further" question that probes whether the solution is understood
 or just copied.
 
 The question prompt is forbidden from including its own answer — that is the
-second call's job, working only from the finished question. Both prompts are
-editable: [`prompts/challenge.md`](prompts/challenge.md) and
-[`prompts/solution.md`](prompts/solution.md).
+second call's job, working only from the finished question. All prompts are
+editable: [`prompts/challenge.md`](prompts/challenge.md),
+[`prompts/solution.md`](prompts/solution.md) and
+[`prompts/metadata.md`](prompts/metadata.md).
 
 The answer has to address every deliverable, show the real SQL or code rather
 than describe it, name the trade-offs it accepted, and say what breaks first at
@@ -49,12 +51,55 @@ ten times the scale in the scenario.
 ## Layout
 
 ```
-challenges/2026-08-07.md      the question, then the worked answer
-prompts/challenge.md          how the question is written
-prompts/solution.md           how the answer is written
-scripts/generate_challenge.py the generator
-solutions/2026-08-07/         optional: your own code, if you work through one
+challenges/2026-08-07.md        the question, then the worked answer
+challenges/meta/2026-08-07.json its title, tags, key numbers and live model
+prompts/challenge.md            how the question is written
+prompts/solution.md             how the answer is written
+prompts/metadata.md             how the details for the site are written
+scripts/generate_challenge.py   the generator
+site/                           turns the challenges into the public site
+solutions/2026-08-07/           optional: your own code, if you work through one
 ```
+
+## The site
+
+`site/` turns every merged challenge into a page. The answer to each deliverable
+stays closed until the reader opens it. Where a problem fits one of the **live
+models** — a queue, a cache, a table with an index, repeated messages — the page
+starts with a small simulation of the system: change the load, stop the database,
+then switch to the fixed design and see what is different.
+
+**Cloudflare Pages** publishes it. It is connected to this repository and builds
+`main` after each merge. Each pull request gets a preview with its own address,
+so a challenge can be read as a page before it is merged. The settings:
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory (advanced) → Path | `site` |
+
+`.github/workflows/site.yml` only tests. Cloudflare does not wait for it. When a
+build fails, the last version of the site stays online.
+
+```bash
+cd site
+npm ci
+npm test
+npm run preview                # http://127.0.0.1:4173
+node check.mjs 2026-08-07      # what would look wrong on that page
+```
+
+Everything around the text comes from `challenges/meta/YYYY-MM-DD.json`, which
+is meant to be corrected by hand. [`site/vocabulary.json`](site/vocabulary.json)
+lists the difficulties, tags and live models it can use. Whatever is wrong or
+missing in the file is left out, and the rest of the page still works.
+
+A page has the best shape when the headings of the answer carry the numbers of
+the deliverables (`### 2. Retry policy`), which the prompt asks for. Diagrams are
+written as Mermaid and drawn while the site is built.
 
 ## Daily loop
 
@@ -62,8 +107,11 @@ A pull request appears each morning, titled with the date and topic.
 
 1. Read the question. Have a go at it yourself before scrolling down.
 2. Read the answer, and check it is actually right. If it is not, fix it on the
-   branch — a wrong answer published is worse than no answer.
-3. Merge it with **Create a merge commit**.
+   branch — a wrong answer published is worse than no answer. The pull request
+   lists what would look wrong on the site, such as a diagram with an error or a
+   deliverable without an answer. It cannot tell whether an answer is right.
+3. Merge it with **Create a merge commit**. A few minutes later it is on the
+   site.
 
 Step 3 is specific on purpose. The merge commit is authored by whoever clicks
 the button, on the day they click it, so merging is a real commit of yours.
@@ -96,9 +144,14 @@ python scripts/generate_challenge.py --list-models  # what your key supports
 
 # answer a challenge that already exists, or redo one that came back wrong
 python scripts/generate_challenge.py --answer --date 2026-08-10
+
+# only write its title, tags and key numbers for the site
+python scripts/generate_challenge.py --describe --date 2026-08-10
 ```
 
-Each full run is two API calls — one for the question, one for the answer.
+Each full run is three API calls — one for the question, one for the answer, and
+a small one for the details that the site shows. If the last one fails, the
+challenge is published without them.
 
 Standard library only — no dependencies to install or keep updated.
 
@@ -114,6 +167,8 @@ ids it prints.
 3. Optionally set a repository *variable* `GEMINI_MODEL` to pin a model
 4. **Actions → Daily challenge → Run workflow** to test it without waiting for
    the 09:00 schedule
+5. For the site, import the repository into Cloudflare Pages with the settings
+   under [The site](#the-site)
 
 The schedule is `30 3 * * *` (03:30 UTC = 09:00 IST). GitHub's cron is
 best-effort and can lag under load, so treat it as "some time in the morning".
