@@ -1,0 +1,26 @@
+{
+  "title": "Concurrent ingestion creates race conditions and lost updates",
+  "summary": "Cellular drops and retries cause overlapping batches to arrive out of order, leading to lost updates in rolling tables.",
+  "difficulty": "hard",
+  "tags": [
+    "indexing",
+    "concurrency",
+    "consistency",
+    "pagination"
+  ],
+  "figures": [
+    {
+      "value": "15,000",
+      "label": "requests per second"
+    },
+    {
+      "value": "15-minute",
+      "label": "window"
+    },
+    {
+      "value": "500 ms",
+      "label": "latency budget"
+    }
+  ],
+  "model": null
+}
