@@ -1,0 +1,28 @@
+{
+  "title": "Report requests time out before the report is ready",
+  "summary": "A CPU-heavy function runs inside the request. Users need a quick answer and a message when it is done.",
+  "difficulty": "moderate",
+  "tags": [
+    "worker-threads",
+    "event-loop",
+    "queues"
+  ],
+  "figures": [
+    {
+      "value": "Minutes",
+      "label": "for complex reports"
+    },
+    {
+      "value": "1,000+",
+      "label": "users at once"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "inline",
+    "item": "report",
+    "source": "Users",
+    "service": "Report API",
+    "target": "Data APIs"
+  }
+}

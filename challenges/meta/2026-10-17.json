@@ -1,0 +1,31 @@
+{
+  "title": "A feed for people who follow thousands of users",
+  "summary": "Joining posts with follows takes up to 10 seconds, and new posts must appear within seconds.",
+  "difficulty": "hard",
+  "tags": [
+    "feeds",
+    "redis-structures",
+    "data-structures"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "posts"
+    },
+    {
+      "value": "5–10 s",
+      "label": "today"
+    },
+    {
+      "value": "<200 ms",
+      "label": "target"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "precompute",
+    "table": "posts",
+    "summary": "Precomputed feeds in Redis",
+    "rows": 100000000
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Log every regulated request without slowing the gateway",
+  "summary": "Full requests must be stored for some tenants, even when the logging service is down.",
+  "difficulty": "moderate",
+  "tags": [
+    "compliance",
+    "queues",
+    "backpressure",
+    "observability"
+  ],
+  "figures": [
+    {
+      "value": "1,000+/s",
+      "label": "requests at peak"
+    }
+  ],
+  "model": null
+}

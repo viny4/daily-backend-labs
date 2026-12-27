@@ -1,0 +1,36 @@
+{
+  "title": "Building a social feed on every request takes 10 seconds",
+  "summary": "Each feed is assembled from everyone a user follows, and traffic is about to triple.",
+  "difficulty": "hard",
+  "tags": [
+    "feeds",
+    "caching",
+    "pre-aggregation"
+  ],
+  "figures": [
+    {
+      "value": "500M",
+      "label": "posts"
+    },
+    {
+      "value": "5–10 s",
+      "label": "feed at peak"
+    },
+    {
+      "value": "<200 ms",
+      "label": "target"
+    },
+    {
+      "value": "3×",
+      "label": "read growth"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "precompute",
+    "table": "posts",
+    "summary": "Precomputed feeds in Redis",
+    "rows": 500000000,
+    "reads": 50000
+  }
+}

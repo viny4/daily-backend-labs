@@ -1,0 +1,36 @@
+{
+  "title": "Billing reports slow down an 80-million-row table",
+  "summary": "Closed months never change, but every report scans them while field apps keep writing.",
+  "difficulty": "hard",
+  "tags": [
+    "partitioning",
+    "indexing",
+    "migrations",
+    "multi-tenancy"
+  ],
+  "figures": [
+    {
+      "value": "80M",
+      "label": "time entries"
+    },
+    {
+      "value": "12 s",
+      "label": "today"
+    },
+    {
+      "value": "300 ms",
+      "label": "p99 target"
+    },
+    {
+      "value": "500/s",
+      "label": "writes meanwhile"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "filter",
+    "table": "time_entries",
+    "rows": 80000000,
+    "returns": 500
+  }
+}

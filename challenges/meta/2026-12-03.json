@@ -1,0 +1,33 @@
+{
+  "title": "A midnight job checks 15 million leases at once",
+  "summary": "It overloads the database, runs out of memory and hits webhook rate limits.",
+  "difficulty": "hard",
+  "tags": [
+    "batch-jobs",
+    "multi-tenancy",
+    "rate-limiting",
+    "idempotency"
+  ],
+  "figures": [
+    {
+      "value": "15M",
+      "label": "active leases"
+    },
+    {
+      "value": "10×",
+      "label": "client growth"
+    },
+    {
+      "value": "30/60/90",
+      "label": "days before expiry"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "limit",
+    "item": "webhook",
+    "source": "Midnight job",
+    "service": "Notifier",
+    "target": "Webhook endpoints"
+  }
+}

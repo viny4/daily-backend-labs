@@ -1,0 +1,25 @@
+{
+  "title": "Price a cart against 100 overlapping discount rules",
+  "summary": "Rules depend on time, items and loyalty, and the total must update while the customer shops.",
+  "difficulty": "hard",
+  "tags": [
+    "caching",
+    "data-structures",
+    "multi-tenancy"
+  ],
+  "figures": [
+    {
+      "value": "50,000",
+      "label": "restaurants"
+    },
+    {
+      "value": "100",
+      "label": "rules per restaurant"
+    },
+    {
+      "value": "100 ms",
+      "label": "budget"
+    }
+  ],
+  "model": null
+}

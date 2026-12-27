@@ -1,0 +1,30 @@
+{
+  "title": "A dashboard reloads the same 5,000 widgets again and again",
+  "summary": "More than 95% of loads ask for identical data within five minutes, yet each one takes up to 10 seconds.",
+  "difficulty": "straightforward",
+  "tags": [
+    "caching",
+    "invalidation",
+    "stampede"
+  ],
+  "figures": [
+    {
+      "value": "5,000+",
+      "label": "widgets per customer"
+    },
+    {
+      "value": "95%+",
+      "label": "identical requests"
+    },
+    {
+      "value": "<100 ms",
+      "label": "cached target"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Customers",
+    "service": "Dashboard API"
+  }
+}

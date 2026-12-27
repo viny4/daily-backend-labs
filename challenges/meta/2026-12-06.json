@@ -1,0 +1,25 @@
+{
+  "title": "Duplicate webhooks create double billing entries",
+  "summary": "A network partition made workers send the same event several times and out of order.",
+  "difficulty": "hard",
+  "tags": [
+    "webhooks",
+    "idempotency",
+    "ordering",
+    "retries"
+  ],
+  "figures": [
+    {
+      "value": "12",
+      "label": "signers at the same time"
+    }
+  ],
+  "model": {
+    "kind": "retries",
+    "variant": "duplicate",
+    "item": "webhook",
+    "source": "Message broker",
+    "service": "Dispatcher",
+    "target": "Customer CRM"
+  }
+}

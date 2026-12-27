@@ -1,0 +1,29 @@
+{
+  "title": "Find fraud rings in a graph of 18 million calls",
+  "summary": "A simple search runs out of memory and times out after 45 seconds.",
+  "difficulty": "hard",
+  "tags": [
+    "graphs",
+    "memory",
+    "sliding-window"
+  ],
+  "figures": [
+    {
+      "value": "2.5M",
+      "label": "phone numbers"
+    },
+    {
+      "value": "18M",
+      "label": "calls"
+    },
+    {
+      "value": "45 s",
+      "label": "today"
+    },
+    {
+      "value": "3 s",
+      "label": "limit"
+    }
+  ],
+  "model": null
+}

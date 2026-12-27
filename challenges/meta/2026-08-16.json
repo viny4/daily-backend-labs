@@ -1,0 +1,25 @@
+{
+  "title": "User audit lookups time out on a growing payments table",
+  "summary": "Every transaction of one user must be found within 100 ms, at any age, as the table heads for billions of rows.",
+  "difficulty": "hard",
+  "tags": [
+    "sharding",
+    "compliance",
+    "indexing"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "rows today"
+    },
+    {
+      "value": "10M+",
+      "label": "added monthly"
+    },
+    {
+      "value": "100 ms",
+      "label": "lookup budget"
+    }
+  ],
+  "model": null
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Stable public links for files in private storage",
+  "summary": "Partners embed media, but each link expires after one hour. Private files must stay private.",
+  "difficulty": "moderate",
+  "tags": [
+    "object-storage",
+    "cdn",
+    "security"
+  ],
+  "figures": [
+    {
+      "value": "1 h",
+      "label": "link lifetime today"
+    }
+  ],
+  "model": null
+}

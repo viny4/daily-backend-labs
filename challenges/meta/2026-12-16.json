@@ -1,0 +1,26 @@
+{
+  "title": "One customer overloads a single Redis node",
+  "summary": "All rate-limit checks for one client use the same key, so one core is full while the others are idle.",
+  "difficulty": "hard",
+  "tags": [
+    "rate-limiting",
+    "hot-keys",
+    "sharding",
+    "redis-structures"
+  ],
+  "figures": [
+    {
+      "value": "150,000/s",
+      "label": "requests in the spike"
+    },
+    {
+      "value": "10,000",
+      "label": "allowed per minute"
+    },
+    {
+      "value": "<5 ms",
+      "label": "latency budget"
+    }
+  ],
+  "model": null
+}

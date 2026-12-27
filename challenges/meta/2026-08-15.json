@@ -1,0 +1,25 @@
+{
+  "title": "Top gainers and losers from a live price stream",
+  "summary": "The ranking is recomputed from an hour of raw prices every 10 seconds and now misses its deadline.",
+  "difficulty": "moderate",
+  "tags": [
+    "sliding-window",
+    "ranking",
+    "streaming"
+  ],
+  "figures": [
+    {
+      "value": "100,000+/s",
+      "label": "price updates"
+    },
+    {
+      "value": "10 s",
+      "label": "refresh"
+    },
+    {
+      "value": "2 s",
+      "label": "compute budget"
+    }
+  ],
+  "model": null
+}

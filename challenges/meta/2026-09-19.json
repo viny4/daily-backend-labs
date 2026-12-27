@@ -1,0 +1,22 @@
+{
+  "title": "Delete every mention of a user within 5 seconds",
+  "summary": "Deleting directly from a table of hundreds of millions of rows locks out everyone else.",
+  "difficulty": "hard",
+  "tags": [
+    "locking",
+    "indexing",
+    "compliance",
+    "batch-jobs"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "mentions"
+    },
+    {
+      "value": "5 s",
+      "label": "deadline"
+    }
+  ],
+  "model": null
+}

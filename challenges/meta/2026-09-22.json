@@ -1,0 +1,17 @@
+{
+  "title": "Masking personal data cannot keep up with the log stream",
+  "summary": "A recursive masking function runs on every audit log, with rules that differ per service.",
+  "difficulty": "moderate",
+  "tags": [
+    "compliance",
+    "data-structures",
+    "type-safety"
+  ],
+  "figures": [
+    {
+      "value": "1,000+/s",
+      "label": "log entries"
+    }
+  ],
+  "model": null
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Check-in cannot find an attendee fast enough",
+  "summary": "Looking up one email inside an event takes over 500 ms when the event has millions of guests.",
+  "difficulty": "straightforward",
+  "tags": [
+    "indexing",
+    "query-planning"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "attendees"
+    },
+    {
+      "value": "500 ms",
+      "label": "target"
+    },
+    {
+      "value": "1",
+      "label": "row needed"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "filter",
+    "table": "attendees",
+    "rows": 100000000,
+    "returns": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "daily-backend-labs-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "preview": "npm run build && python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
+  },
+  "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.2",
+    "markdown-it": "^15.2.1",
+    "mermaid": "^13.0.0"
+  }
+}

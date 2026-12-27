@@ -1,0 +1,5 @@
+# Read by Cloudflare Pages. By default a browser asks for a newer version of
+# every file on each visit. The fonts practically never change, and the text
+# jumps when they arrive late.
+/fonts/*
+  Cache-Control: public, max-age=2592000

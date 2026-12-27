@@ -1,0 +1,30 @@
+{
+  "title": "The latest-products query takes 500 ms on 50 million rows",
+  "summary": "Every homepage view asks for the 100 most recently updated products, while a sync keeps changing them.",
+  "difficulty": "straightforward",
+  "tags": [
+    "indexing",
+    "query-planning"
+  ],
+  "figures": [
+    {
+      "value": "50M+",
+      "label": "products"
+    },
+    {
+      "value": "300–500 ms",
+      "label": "query today"
+    },
+    {
+      "value": "100 ms",
+      "label": "budget"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "filter",
+    "table": "products",
+    "rows": 50000000,
+    "returns": 100
+  }
+}

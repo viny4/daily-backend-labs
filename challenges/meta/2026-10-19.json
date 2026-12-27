@@ -1,0 +1,31 @@
+{
+  "title": "“My documents” is slow for people with thousands of files",
+  "summary": "The owner column is already indexed, yet the newest 20 documents still take seconds to load.",
+  "difficulty": "straightforward",
+  "tags": [
+    "indexing",
+    "query-planning"
+  ],
+  "figures": [
+    {
+      "value": "300M",
+      "label": "documents"
+    },
+    {
+      "value": "20",
+      "label": "rows returned"
+    },
+    {
+      "value": "<100 ms",
+      "label": "target"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "filter",
+    "table": "documents",
+    "rows": 300000000,
+    "reads": 10000,
+    "returns": 20
+  }
+}

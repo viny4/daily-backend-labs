@@ -1,0 +1,24 @@
+{
+  "title": "Top 100 products of the day takes 45 seconds",
+  "summary": "The report scans a huge event log every 15 minutes while thousands of writes per second continue.",
+  "difficulty": "moderate",
+  "tags": [
+    "indexing",
+    "ranking"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "event rows"
+    },
+    {
+      "value": "30–45 s",
+      "label": "today"
+    },
+    {
+      "value": "1–2 s",
+      "label": "budget"
+    }
+  ],
+  "model": null
+}

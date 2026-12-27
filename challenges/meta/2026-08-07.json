@@ -1,0 +1,34 @@
+{
+  "title": "A nightly job takes 6 hours to process 500,000 files",
+  "summary": "One server downloads and converts files one by one, and uploads are about to grow five times.",
+  "difficulty": "moderate",
+  "tags": [
+    "batch-jobs",
+    "serverless",
+    "queues",
+    "autoscaling"
+  ],
+  "figures": [
+    {
+      "value": "500,000",
+      "label": "files last night"
+    },
+    {
+      "value": "6 h",
+      "label": "job duration"
+    },
+    {
+      "value": "5×",
+      "label": "growth in six months"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "backlog",
+    "item": "file",
+    "source": "S3 uploads",
+    "service": "Converter",
+    "target": "PostgreSQL",
+    "workers": 1
+  }
+}

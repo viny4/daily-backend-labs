@@ -1,0 +1,32 @@
+{
+  "title": "Top customers by API usage, refreshed every minute",
+  "summary": "Ranking customers over a sliding day reads 500 million rows and takes up to 7 seconds.",
+  "difficulty": "moderate",
+  "tags": [
+    "caching",
+    "ranking",
+    "sliding-window",
+    "redis-structures"
+  ],
+  "figures": [
+    {
+      "value": "500M+",
+      "label": "request rows"
+    },
+    {
+      "value": "5–7 s",
+      "label": "today"
+    },
+    {
+      "value": "50 ms",
+      "label": "target"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "precompute",
+    "table": "api_requests",
+    "summary": "Redis sorted set",
+    "rows": 500000000
+  }
+}

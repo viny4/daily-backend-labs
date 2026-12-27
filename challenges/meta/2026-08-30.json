@@ -1,0 +1,26 @@
+{
+  "title": "Reserving popular stock causes lock queues",
+  "summary": "Every reservation locks the same row, so sales on popular items slow down. Overselling is not allowed.",
+  "difficulty": "hard",
+  "tags": [
+    "locking",
+    "concurrency",
+    "idempotency",
+    "consistency"
+  ],
+  "figures": [
+    {
+      "value": "50M+",
+      "label": "inventory rows"
+    },
+    {
+      "value": "1,000+/s",
+      "label": "reservations in sales"
+    },
+    {
+      "value": "<100 ms",
+      "label": "p99 target"
+    }
+  ],
+  "model": null
+}

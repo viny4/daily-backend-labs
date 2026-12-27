@@ -1,0 +1,33 @@
+{
+  "title": "Month-end invoices wait hours for one PDF server",
+  "summary": "Each PDF needs 20 to 60 seconds of heavy work, and one server renders them one at a time.",
+  "difficulty": "moderate",
+  "tags": [
+    "queues",
+    "autoscaling",
+    "serverless"
+  ],
+  "figures": [
+    {
+      "value": "20–60 s",
+      "label": "per invoice"
+    },
+    {
+      "value": "10 min",
+      "label": "delivery target"
+    },
+    {
+      "value": "1,000",
+      "label": "requests in 5 minutes"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "backlog",
+    "item": "invoice",
+    "source": "Invoice API",
+    "service": "Renderer",
+    "target": "S3",
+    "workers": 1
+  }
+}

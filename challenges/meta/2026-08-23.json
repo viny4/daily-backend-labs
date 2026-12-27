@@ -1,0 +1,34 @@
+{
+  "title": "25,000 failed payments a day wait for one cron job",
+  "summary": "Retries must run within 5 minutes of their planned time, and no customer may be charged twice.",
+  "difficulty": "moderate",
+  "tags": [
+    "retries",
+    "queues",
+    "idempotency",
+    "concurrency"
+  ],
+  "figures": [
+    {
+      "value": "500,000",
+      "label": "subscriptions"
+    },
+    {
+      "value": "25,000",
+      "label": "failed charges a day"
+    },
+    {
+      "value": "5 min",
+      "label": "retry window"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "backlog",
+    "item": "retry",
+    "source": "Failed charges",
+    "service": "Worker",
+    "target": "Payment gateway",
+    "workers": 1
+  }
+}

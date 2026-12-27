@@ -1,0 +1,25 @@
+{
+  "title": "A daily report runs out of memory at 2 GB",
+  "summary": "The task loads a growing query result into memory and fails at random before its 15-minute deadline.",
+  "difficulty": "moderate",
+  "tags": [
+    "memory",
+    "batch-jobs",
+    "serverless"
+  ],
+  "figures": [
+    {
+      "value": "2 GB",
+      "label": "task memory"
+    },
+    {
+      "value": "15 min",
+      "label": "daily window"
+    },
+    {
+      "value": "5 min",
+      "label": "fetch target"
+    }
+  ],
+  "model": null
+}

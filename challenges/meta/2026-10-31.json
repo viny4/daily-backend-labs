@@ -1,0 +1,25 @@
+{
+  "title": "Reorder lessons without rewriting every position",
+  "summary": "Moving one lesson updates many rows, so the page freezes on large courses.",
+  "difficulty": "moderate",
+  "tags": [
+    "data-structures",
+    "ordering",
+    "concurrency"
+  ],
+  "figures": [
+    {
+      "value": "100",
+      "label": "lessons per module"
+    },
+    {
+      "value": "200",
+      "label": "modules per course"
+    },
+    {
+      "value": "500 ms",
+      "label": "budget"
+    }
+  ],
+  "model": null
+}

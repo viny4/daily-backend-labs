@@ -1,0 +1,29 @@
+{
+  "title": "Duplicate webhooks charge customers twice",
+  "summary": "Events arrive more than once and out of order, and slow handlers make the sender time out.",
+  "difficulty": "moderate",
+  "tags": [
+    "webhooks",
+    "idempotency",
+    "queues",
+    "ordering"
+  ],
+  "figures": [
+    {
+      "value": "500/s",
+      "label": "webhooks at peak"
+    },
+    {
+      "value": "1,500/s",
+      "label": "in spikes"
+    }
+  ],
+  "model": {
+    "kind": "retries",
+    "variant": "duplicate",
+    "item": "webhook",
+    "source": "Third-party service",
+    "service": "Webhook handler",
+    "target": "PostgreSQL"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Store and serve 5 million file uploads a day",
+  "summary": "Files range from kilobytes to gigabytes, storage cost is rising and large downloads are slow.",
+  "difficulty": "moderate",
+  "tags": [
+    "object-storage",
+    "cdn",
+    "cost"
+  ],
+  "figures": [
+    {
+      "value": "5M",
+      "label": "uploads a day"
+    },
+    {
+      "value": "2 MB",
+      "label": "average size"
+    },
+    {
+      "value": "<200 ms",
+      "label": "download latency"
+    }
+  ],
+  "model": null
+}

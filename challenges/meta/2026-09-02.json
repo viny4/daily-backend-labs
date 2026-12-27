@@ -1,0 +1,29 @@
+{
+  "title": "Support agents wait 10 seconds for customer history",
+  "summary": "Each call loads a customer's full history from a table of more than 100 million rows.",
+  "difficulty": "straightforward",
+  "tags": [
+    "caching",
+    "redis-structures"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "interactions"
+    },
+    {
+      "value": "5–10 s",
+      "label": "today"
+    },
+    {
+      "value": "5 min",
+      "label": "cache lifetime"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Support agents",
+    "service": "Support portal"
+  }
+}

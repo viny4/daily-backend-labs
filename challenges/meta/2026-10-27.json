@@ -1,0 +1,17 @@
+{
+  "title": "Token checks block the API gateway",
+  "summary": "CPU-heavy authentication holds up the event loop when traffic reaches tens of thousands of requests per second.",
+  "difficulty": "moderate",
+  "tags": [
+    "event-loop",
+    "worker-threads",
+    "security"
+  ],
+  "figures": [
+    {
+      "value": "10,000+/s",
+      "label": "requests at peak"
+    }
+  ],
+  "model": null
+}

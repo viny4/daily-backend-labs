@@ -1,0 +1,33 @@
+{
+  "title": "Drone telemetry peaks at 15,000 requests per second",
+  "summary": "When drones reconnect together, they use every database connection and live maps freeze.",
+  "difficulty": "hard",
+  "tags": [
+    "queues",
+    "backpressure",
+    "partitioning",
+    "real-time"
+  ],
+  "figures": [
+    {
+      "value": "15,000/s",
+      "label": "peak requests"
+    },
+    {
+      "value": "<250 ms",
+      "label": "p99 write target"
+    },
+    {
+      "value": "30 s",
+      "label": "outage to survive"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "inline",
+    "item": "request",
+    "source": "Drones",
+    "service": "Ingest API",
+    "target": "PostgreSQL"
+  }
+}

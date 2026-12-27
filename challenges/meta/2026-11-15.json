@@ -1,0 +1,34 @@
+{
+  "title": "Assign each support ticket to exactly one agent",
+  "summary": "Two agents sometimes get the same ticket, and one server cannot keep up with bursts.",
+  "difficulty": "hard",
+  "tags": [
+    "concurrency",
+    "locking",
+    "queues",
+    "consistency"
+  ],
+  "figures": [
+    {
+      "value": "1,000+/s",
+      "label": "tickets in bursts"
+    },
+    {
+      "value": "100–200 ms",
+      "label": "assignment budget"
+    },
+    {
+      "value": "100,000+",
+      "label": "active agents"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "backlog",
+    "item": "ticket",
+    "source": "New tickets",
+    "service": "Assigner",
+    "target": "Agents",
+    "workers": 1
+  }
+}

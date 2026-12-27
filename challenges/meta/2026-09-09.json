@@ -1,0 +1,29 @@
+{
+  "title": "User profiles are read tens of thousands of times a second",
+  "summary": "Every read joins four tables. Most fields rarely change, but a subscription can change at any moment.",
+  "difficulty": "moderate",
+  "tags": [
+    "caching",
+    "invalidation"
+  ],
+  "figures": [
+    {
+      "value": "10,000+/s",
+      "label": "profile reads"
+    },
+    {
+      "value": "500 ms+",
+      "label": "latency today"
+    },
+    {
+      "value": "50 ms",
+      "label": "cached target"
+    }
+  ],
+  "model": {
+    "kind": "cache",
+    "variant": "uncached",
+    "source": "Apps",
+    "service": "Profile API"
+  }
+}

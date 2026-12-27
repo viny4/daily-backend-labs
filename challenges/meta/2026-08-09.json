@@ -1,0 +1,33 @@
+{
+  "title": "One worker cannot expire millions of overdue tasks",
+  "summary": "A single process checks a huge task table every 5 seconds. It falls behind, and nothing runs when it crashes.",
+  "difficulty": "moderate",
+  "tags": [
+    "queues",
+    "concurrency",
+    "locking"
+  ],
+  "figures": [
+    {
+      "value": "100M+",
+      "label": "task rows"
+    },
+    {
+      "value": "1",
+      "label": "worker today"
+    },
+    {
+      "value": "5 s",
+      "label": "polling interval"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "backlog",
+    "item": "task",
+    "source": "Overdue tasks",
+    "service": "Worker",
+    "target": "PostgreSQL",
+    "workers": 1
+  }
+}

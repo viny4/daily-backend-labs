@@ -1,0 +1,33 @@
+{
+  "title": "Ingestion must answer in 100 ms during 10× bursts",
+  "summary": "Each data point is validated and stored before the API replies, and some are dropped at peak.",
+  "difficulty": "moderate",
+  "tags": [
+    "queues",
+    "backpressure",
+    "ordering",
+    "serverless"
+  ],
+  "figures": [
+    {
+      "value": "Millions/min",
+      "label": "data points"
+    },
+    {
+      "value": "10×",
+      "label": "bursts"
+    },
+    {
+      "value": "<100 ms",
+      "label": "p99 response"
+    }
+  ],
+  "model": {
+    "kind": "queue",
+    "variant": "inline",
+    "item": "data point",
+    "source": "Client apps",
+    "service": "API",
+    "target": "PostgreSQL"
+  }
+}

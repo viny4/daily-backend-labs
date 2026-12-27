@@ -1,0 +1,20 @@
+{
+  "title": "Large reports crash Node.js workers",
+  "summary": "The whole report is built in memory, so the biggest ones end with an out-of-memory error.",
+  "difficulty": "moderate",
+  "tags": [
+    "memory",
+    "streaming"
+  ],
+  "figures": [
+    {
+      "value": "5M",
+      "label": "records to handle"
+    },
+    {
+      "value": "256 MB",
+      "label": "memory target"
+    }
+  ],
+  "model": null
+}
