@@ -1,0 +1,7 @@
+{
+  "name": "daily-backend-labs",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix site ci --ignore-scripts --no-audit --no-fund && npm --prefix site run build"
+  }
+}

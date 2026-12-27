@@ -71,7 +71,7 @@ then switch to the fixed design and see what is different.
 **Cloudflare** publishes it. It is connected to this repository and builds `main`
 after each merge. Each pull request gets a preview with its own address, so a
 challenge can be read as a page before it is merged.
-[`site/wrangler.jsonc`](site/wrangler.jsonc) says what to upload. The rest is set
+[`wrangler.jsonc`](wrangler.jsonc) says what to upload. The rest is set
 in the dashboard, under **Workers & Pages → Create application → From Git
 repository**:
 
@@ -81,7 +81,6 @@ repository**:
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
 | Enable Preview builds | on |
-| Advanced settings → Path | `site` |
 
 `.github/workflows/site.yml` only tests. Cloudflare does not wait for it. When a
 build fails, the last version of the site stays online.

@@ -10,9 +10,9 @@ name: Site
 on:
   push:
     branches: [main]
-    paths: ["challenges/**", "site/**", "scripts/**", "prompts/**", ".github/workflows/site.yml"]
+    paths: ["challenges/**", "site/**", "scripts/**", "prompts/**", "package.json", "wrangler.jsonc", ".node-version", ".github/workflows/site.yml"]
   pull_request:
-    paths: ["challenges/**", "site/**", "scripts/**", "prompts/**", ".github/workflows/site.yml"]
+    paths: ["challenges/**", "site/**", "scripts/**", "prompts/**", "package.json", "wrangler.jsonc", ".node-version", ".github/workflows/site.yml"]
   workflow_dispatch:
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
       # Cloudflare reads the same file, so both build with the same version.
       - uses: actions/setup-node@v7
         with:
-          node-version-file: site/.node-version
+          node-version-file: .node-version
           cache: npm
           cache-dependency-path: site/package-lock.json
 
