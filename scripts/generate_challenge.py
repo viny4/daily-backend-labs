@@ -15,6 +15,11 @@ generated before answers were part of the flow:
 
     python scripts/generate_challenge.py --answer --date 2026-08-10
 
+Writing the title, tags and key numbers the website shows, for a day that has
+none or whose details came back wrong:
+
+    python scripts/generate_challenge.py --describe --date 2026-08-10
+
 Standard library only — no pip install in CI, nothing to keep updated.
 """
 
@@ -32,10 +37,14 @@ import urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from challenge_meta import VOCABULARY, clean_details, parse_reply, to_json
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CHALLENGES = ROOT / "challenges"
+DETAILS = CHALLENGES / "meta"
 CHALLENGE_PROMPT = ROOT / "prompts" / "challenge.md"
 SOLUTION_PROMPT = ROOT / "prompts" / "solution.md"
+METADATA_PROMPT = ROOT / "prompts" / "metadata.md"
 
 # The heading the answer is written under, plus the placeholder block used
 # before answers were generated. Both are recognised so a file can be re-answered
@@ -188,6 +197,50 @@ def solution_prompt(topic: str, challenge: str) -> str:
     )
 
 
+def metadata_prompt(question: str, solution: str) -> str:
+    if not METADATA_PROMPT.exists():
+        raise SystemExit(f"prompt template missing: {METADATA_PROMPT}")
+
+    return (
+        METADATA_PROMPT.read_text()
+        .replace("{{TAGS}}", ", ".join(f"`{tag}`" for tag in VOCABULARY["tags"]))
+        .replace("{{CHALLENGE}}", question)
+        .replace("{{SOLUTION}}", solution)
+    )
+
+
+def describe(question: str, solution: str, model: str, api_key: str) -> dict | None:
+    """The details the website shows, or None if they could not be written.
+
+    Never raises. By the time this runs the challenge and its answer exist, and
+    losing them because a title could not be generated would be absurd: the
+    website shows a plainer page instead.
+    """
+    try:
+        reply = call_gemini(
+            metadata_prompt(question, solution),
+            model,
+            api_key,
+            temperature=0.2,
+            max_output_tokens=2048,
+            attempts=3,
+            reply_type="application/json",
+        )
+        details, warnings = clean_details(parse_reply(reply), question)
+    except (SystemExit, Exception) as error:
+        print(f"no website details written: {error}", file=sys.stderr)
+        return None
+
+    for warning in warnings:
+        print(f"  left out: {warning}", file=sys.stderr)
+    return details
+
+
+def answer_part(document: str) -> str:
+    """The answer half of a challenge file, or "" if it has none yet."""
+    return document.partition(f"\n{ANSWER_HEADING}")[2].strip()
+
+
 def question_part(document: str) -> str:
     """The question half of a challenge file, with any answer block removed.
 
@@ -235,6 +288,8 @@ def call_gemini(
     # Three tries over fifteen seconds lost 2026-08-30 and 2026-09-08; this
     # backs off to roughly two and a half minutes before giving up.
     attempts: int = 5,
+    # "application/json" makes the model return JSON without a preamble.
+    reply_type: str | None = None,
 ) -> str:
     url = f"{API_ROOT}/models/{model}:generateContent?key={api_key}"
     body = json.dumps(
@@ -249,6 +304,7 @@ def call_gemini(
                 # call needs deliberation, so switch thinking off and give the
                 # text room. Answers get more of it — they carry the code.
                 "maxOutputTokens": max_output_tokens,
+                **({"responseMimeType": reply_type} if reply_type else {}),
                 "thinkingConfig": {"thinkingBudget": 0},
             },
         }
@@ -376,6 +432,11 @@ def main() -> int:
         action="store_true",
         help="answer an existing challenge instead of generating a new one",
     )
+    parser.add_argument(
+        "--describe",
+        action="store_true",
+        help="only write the website details of an existing challenge",
+    )
     args = parser.parse_args()
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -395,6 +456,25 @@ def main() -> int:
     topic = args.topic or topic_for(day)
 
     target = CHALLENGES / f"{date_str}.md"
+    details_target = DETAILS / f"{date_str}.json"
+
+    if args.describe:
+        if not target.exists():
+            raise SystemExit(f"no challenge to describe at {target.relative_to(ROOT)}")
+
+        document = target.read_text()
+        details = describe(
+            question_part(document), answer_part(document), args.model, api_key
+        )
+        if details is None:
+            return 1
+        if args.dry_run:
+            print(to_json(details), end="")
+            return 0
+        DETAILS.mkdir(parents=True, exist_ok=True)
+        details_target.write_text(to_json(details))
+        print(f"wrote {details_target.relative_to(ROOT)}")
+        return 0
 
     if args.answer:
         # Backfill: the question already exists, only the answer is missing.
@@ -450,13 +530,31 @@ def main() -> int:
 
     document = render(question, solution)
 
+    # A new answer keeps the details its question already has, because they may
+    # have been corrected by hand since. A new question never does.
+    details = None
+    keep_details = args.answer and not args.force and details_target.exists()
+    if not keep_details:
+        print(f"writing the website details for {date_str}", file=sys.stderr)
+        details = describe(question, solution, args.model, api_key)
+
     if args.dry_run:
         print(document)
+        if details:
+            print(to_json(details), end="")
         return 0
 
     CHALLENGES.mkdir(exist_ok=True)
     target.write_text(document)
     print(f"wrote {target.relative_to(ROOT)}")
+
+    if details:
+        DETAILS.mkdir(exist_ok=True)
+        details_target.write_text(to_json(details))
+        print(f"wrote {details_target.relative_to(ROOT)}")
+    elif not args.answer:
+        # Details of the question this one replaced would describe the wrong one.
+        details_target.unlink(missing_ok=True)
 
     # Surfaced so the workflow can use it in the branch and PR title.
     if github_output := os.environ.get("GITHUB_OUTPUT"):
