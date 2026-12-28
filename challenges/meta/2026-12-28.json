@@ -1,0 +1,34 @@
+{
+  "title": "Dashboard queries time out at 10 seconds on 85 million rows",
+  "summary": "Complex metadata filters and tag array containment queries cause severe write-amplification and table bloat.",
+  "difficulty": "hard",
+  "tags": [
+    "indexing",
+    "query-planning",
+    "concurrency"
+  ],
+  "figures": [
+    {
+      "value": "85M",
+      "label": "rows"
+    },
+    {
+      "value": "10 s",
+      "label": "query today"
+    },
+    {
+      "value": "450/s",
+      "label": "writes"
+    },
+    {
+      "value": "<150 ms",
+      "label": "budget"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "filter",
+    "table": "assets",
+    "rows": 85000000
+  }
+}
