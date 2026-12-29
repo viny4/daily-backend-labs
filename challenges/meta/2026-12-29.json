@@ -1,0 +1,26 @@
+{
+  "title": "Large JSON validation blocks the Node.js event loop",
+  "summary": "Synchronous parsing of 50MB payloads locks the single-threaded event loop and exhausts memory during peak sync hours.",
+  "difficulty": "hard",
+  "tags": [
+    "concurrency",
+    "memory",
+    "streaming",
+    "worker-threads"
+  ],
+  "figures": [
+    {
+      "value": "50 MB",
+      "label": "payloads"
+    },
+    {
+      "value": "2,500 ms",
+      "label": "latency spikes"
+    },
+    {
+      "value": "10 ms",
+      "label": "event loop budget"
+    }
+  ],
+  "model": null
+}
