@@ -1,0 +1,31 @@
+{
+  "title": "The Redis cache stampede brings down the gateway for 25 minutes",
+  "summary": "High-volume transfer requests caused Redis memory and CPU saturation, cascading into the primary PostgreSQL database.",
+  "difficulty": "hard",
+  "tags": [
+    "caching",
+    "stampede",
+    "indexing",
+    "concurrency"
+  ],
+  "figures": [
+    {
+      "value": "15,000",
+      "label": "requests per second"
+    },
+    {
+      "value": "15ms",
+      "label": "P99 read latency"
+    },
+    {
+      "value": "25 minutes",
+      "label": "service outage"
+    }
+  ],
+  "model": {
+    "kind": "index",
+    "variant": "filter",
+    "table": "policies",
+    "returns": 1
+  }
+}
