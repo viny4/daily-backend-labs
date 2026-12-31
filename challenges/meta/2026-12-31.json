@@ -1,0 +1,26 @@
+{
+  "title": "Ingestion pipeline experiences severe backpressure under load",
+  "summary": "High-frequency IoT sensor data causes dropped frames and connection pool exhaustion when multiple vessels experience rough seas.",
+  "difficulty": "hard",
+  "tags": [
+    "streaming",
+    "indexing",
+    "partitioning",
+    "caching"
+  ],
+  "figures": [
+    {
+      "value": "150,000/s",
+      "label": "incoming events"
+    },
+    {
+      "value": "<250 ms",
+      "label": "processing latency"
+    },
+    {
+      "value": "90-day",
+      "label": "rolling window"
+    }
+  ],
+  "model": null
+}
