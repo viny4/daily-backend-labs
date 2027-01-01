@@ -1,0 +1,18 @@
+{
+  "title": "Sudden multi-gigabyte payload bursts crash ECS tasks",
+  "summary": "Massive tenant onboarding choked gateways and caused out of memory crashes in workers.",
+  "difficulty": "hard",
+  "tags": [
+    "indexing",
+    "pagination",
+    "concurrency",
+    "backpressure"
+  ],
+  "figures": [
+    {
+      "value": "80,000",
+      "label": "cloud resources"
+    }
+  ],
+  "model": null
+}
