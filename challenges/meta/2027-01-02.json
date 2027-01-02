@@ -1,0 +1,30 @@
+{
+  "title": "Recursive tree-evaluation causes 450 ms latency spikes",
+  "summary": "Complex nested security policies slow down door access checks during peak shift changes.",
+  "difficulty": "hard",
+  "tags": [
+    "indexing",
+    "caching",
+    "concurrency",
+    "data-structures"
+  ],
+  "figures": [
+    {
+      "value": "15,000",
+      "label": "requests per second"
+    },
+    {
+      "value": "450 ms",
+      "label": "latency today"
+    },
+    {
+      "value": "50 ms",
+      "label": "latency budget"
+    },
+    {
+      "value": "2 seconds",
+      "label": "update window"
+    }
+  ],
+  "model": null
+}
